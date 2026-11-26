@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[주]건양에너지 - 3D 곡면 실린더 헤드 디자인</title>
+  <link rel="icon" type="image/png" href="assets/logo_symbol.png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=webgl1">
+</head>
+<body>
+
+  <main>
+    <!-- 1. 3D 곡면 실린더 히어로 섹션 (흰색 바탕 + 좌측 상단 로고 20% 축소 + 견본 동일 규격 타이틀 + 9종 슬라이드) -->
+    <section class="tgh-hero-section" id="home">
+      <style id="tghDynamicKeyframes"></style>
+
+      <!-- 왼쪽 상단 건양에너지 로고 (20% 추가 축소 및 좌상단 배치) -->
+      <a href="index.html" class="tgh-corner-logo" title="농업용기자재 전문기업 [주]건양에너지">
+        <img src="assets/brand_logo.svg" alt="[주]건양에너지 로고">
+      </a>
+
+      <div class="tgh-hero-inner">
+        <!-- 상단 타이틀 영역: 견본(0000000.eps)과 100% 동일한 규격·장평·색상, 흰테두리 없음 -->
+        <div class="tgh-header-block">
+          <svg class="tgh-title-svg" viewBox="450 166 506 155" role="heading" aria-level="1" aria-label="한국전기용품 안전인증업체(SP07001-20001) | FTA보조사업 지정 도내 생산업체 - 농업용 온풍난방기,히트펌프 제습냉난방기,무인방제기">
+            <text x="479.354" y="191.625" textLength="446.75" lengthAdjust="spacingAndGlyphs" class="tgh-svg-kicker">한국전기용품 안전인증업체(SP07001-20001) | FTA보조사업 지정 도내 생산업체</text>
+            <text x="454.595" y="250.454" textLength="496.3" lengthAdjust="spacingAndGlyphs" class="tgh-svg-main"><tspan fill="#e50012">농업용 온풍난방기,</tspan><tspan fill="#004ea2">히트펌프</tspan></text>
+            <text x="479.489" y="309.304" textLength="446.51" lengthAdjust="spacingAndGlyphs" class="tgh-svg-main" fill="#004ea2">제습냉난방기,무인방제기</text>
+          </svg>
+        </div>
+
+        <!-- 중앙 3D 곡면 회전 슬라이드 스테이지 (메인1 ~ 메인9 순서대로 회전, 상하 잘림 및 우측 줄 오류 방지) -->
+        <div class="tgh-cylinder-viewport" id="tiltedHero">
+          <div class="tgh-stage" id="tghStage" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Utility Bar -->
+    <section class="quick-bar-section">
+      <div class="container">
+        <div class="quick-bar-grid">
+          <a href="index.html#products" class="quick-item">
+            <div class="quick-icon"><i class="fa-solid fa-fire-burner"></i></div>
+            <div class="quick-text">
+              <strong>농업용 유류 난방기</strong>
+              <span>30만 · 25만 · 20만Kcal/h</span>
+            </div>
+            <i class="fa-solid fa-angle-right quick-arrow"></i>
+          </a>
+          <a href="index.html#products" class="quick-item">
+            <div class="quick-icon"><i class="fa-solid fa-temperature-half"></i></div>
+            <div class="quick-text">
+              <strong>제습 냉난방기 (히트펌프)</strong>
+              <span>특허 제10-2528077호 · 냉풍/온풍</span>
+            </div>
+            <i class="fa-solid fa-angle-right quick-arrow"></i>
+          </a>
+          <a href="index.html#products" class="quick-item">
+            <div class="quick-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+            <div class="quick-text">
+              <strong>무인방제기 (레일식 특허)</strong>
+              <span>분당 15L 살포 · 적재하중 120Kg</span>
+            </div>
+            <i class="fa-solid fa-angle-right quick-arrow"></i>
+          </a>
+          <a href="tel:0647252335" class="quick-item">
+            <div class="quick-icon"><i class="fa-solid fa-headset"></i></div>
+            <div class="quick-text">
+              <strong>직통 상담 · 견적문의</strong>
+              <span>대표전화 TEL : (064)725-2335</span>
+            </div>
+            <i class="fa-solid fa-angle-right quick-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/3d_hero/slides_data.js?v=webgl1"></script>
+  <script src="main.js?v=webgl1"></script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/logo_symbol.png">
+  <title>[주]건양에너지 - 유튜브 쇼츠 / 릴스 홍보 영상 시뮬레이터</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #d9232e;
+      --accent: #ffb703;
+      --green: #16a34a;
+      --bg: #0f172a;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Pretendard',sans-serif; }
+    body {
+      background: #090d16;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .shorts-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 720px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 255, 255, 0.1);
+      background: #000;
+    }
+
+    /* Video Scene Slide */
+    .scene-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+      transform: scale(1.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 20px;
+    }
+
+    .scene-layer.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Gradient overlay for readability */
+    .scene-layer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.85) 100%);
+      z-index: 1;
+    }
+
+    .scene-content {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Top Bar & Progress */
+    .top-progress-bar {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      width: 0%;
+      height: 100%;
+      background: #fff;
+    }
+
+    .prog-track.active .prog-fill {
+      width: 100%;
+      transition: width 5s linear;
+    }
+
+    .prog-track.done .prog-fill {
+      width: 100%;
+    }
+
+    .top-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-pill {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-pill img {
+      height: 18px;
+      display: block;
+    }
+
+    .tag-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    /* Center Subtitles (쇼츠 특유의 팝핑 자막) */
+    .center-caption {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .hook-text {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: #fff;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.9), 0 0 20px rgba(255, 183, 3, 0.5);
+      word-break: keep-all;
+      animation: popText 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .highlight-yellow {
+      color: #ffb703;
+      background: rgba(0,0,0,0.5);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    .highlight-red {
+      color: #ff4d4d;
+      background: rgba(0,0,0,0.5);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    .highlight-green {
+      color: #4ade80;
+      background: rgba(0,0,0,0.5);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    @keyframes popText {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .sub-note {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      padding: 8px 16px;
+      border-radius: 20px;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* Bottom Info & CTA */
+    .bottom-info {
+      position: relative;
+      z-index: 5;
+    }
+
+    .scene-meta {
+      margin-bottom: 12px;
+    }
+
+    .channel-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .channel-desc {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #d9232e, #b91c1c);
+      padding: 12px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(217, 35, 46, 0.5);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Right Shorts Action Icons */
+    .shorts-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #fff;
+      font-size: 1.4rem;
+      gap: 4px;
+      cursor: pointer;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .action-btn span {
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Controller Panel outside */
+    .shorts-control-panel {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .ctrl-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .scene-indicators {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .scene-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #334155;
+      cursor: pointer;
+    }
+
+    .scene-dot.active {
+      background: #ffb703;
+      transform: scale(1.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="shorts-container" id="shortsPlayer">
+    
+    <!-- Scene 1: 후킹 (Hooking) -->
+    <div class="scene-layer active" id="scene1" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('assets/hero_fruit_orchard.jpg');">
+      <div class="scene-content">
+        <div class="top-progress-bar">
+          <div class="prog-track" id="track1"><div class="prog-fill"></div></div>
+          <div class="prog-track" id="track2"><div class="prog-fill"></div></div>
+          <div class="prog-track" id="track3"><div class="prog-fill"></div></div>
+          <div class="prog-track" id="track4"><div class="prog-fill"></div></div>
+          <div class="prog-track" id="track5"><div class="prog-fill"></div></div>
+        </div>
+        <div class="top-info">
+          <div class="brand-pill"><img src="assets/brand_logo.png" alt="건양에너지"></div>
+          <span class="tag-badge">#시설원예 #농약중독주의</span>
+        </div>
+      </div>
+      <div class="center-caption">
+        <h2 class="hook-text">
+          아직도 하우스 안에서<br>
+          <span class="highlight-red">위험하게 농약</span> 치십니까?
+        </h2>
+        <span class="sub-note">밀폐된 온실 속 농약 노출은 이제 그만! ⚠️</span>
+      </div>
+      <div class="bottom-info scene-content">
+        <div class="scene-meta">
+          <div class="channel-title">신재생 에너지기업 [주]건양에너지 <i class="fa-solid fa-circle-check text-primary"></i></div>
+          <p class="channel-desc">제주 감귤·바나나·키위 하우스 농가의 안전과 난방비를 책임집니다.</p>
+        </div>
+        <a href="tel:010-2623-3399" class="cta-banner">
+          <span><i class="fa-solid fa-phone"></i> 직통 상담: 010-2623-3399</span>
+          <i class="fa-solid fa-angle-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scene 2: 무인자동방제기 솔루션 -->
+    <div class="scene-layer" id="scene2" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?q=80&w=800');">
+      <div class="scene-content">
+        <div class="top-info">
+          <div class="brand-pill"><img src="assets/brand_logo.png" alt="건양에너지"></div>
+          <span class="tag-badge" style="background:#16a34a;">#무인자동방제기 #정부지원</span>
+        </div>
+      </div>
+      <div class="center-caption">
+        <h2 class="hook-text">
+          버튼 하나로 끝!<br>
+          <span class="highlight-yellow">KYE 무인자동방제기</span>
+        </h2>
+        <span class="sub-note">✅ 작업자 농약 노출 0% | 초미립자 양면 분무!</span>
+      </div>
+      <div class="bottom-info scene-content">
+        <div class="scene-meta">
+          <div class="channel-title">한국농기계조합(KAMICO) 정부융자지원기종</div>
+          <p class="channel-desc">레일 자동주행으로 방제 시간 80% 단축 및 인건비 제로화!</p>
+        </div>
+        <a href="tel:010-2623-3399" class="cta-banner">
+          <span><i class="fa-solid fa-file-invoice-dollar"></i> 정부 융자 80~100% 지원 문의</span>
+          <i class="fa-solid fa-angle-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scene 3: 농업용 난방기·히트펌프·제습난방기 -->
+    <div class="scene-layer" id="scene3" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('assets/hero_fruit_orchard.jpg');">
+      <div class="scene-content">
+        <div class="top-info">
+          <div class="brand-pill"><img src="assets/brand_logo.png" alt="건양에너지"></div>
+          <span class="tag-badge" style="background:#0284c7;">#난방비절감 #결로차단</span>
+        </div>
+      </div>
+      <div class="center-caption">
+        <h2 class="hook-text">
+          겨울철 난방비 60% 절감!<br>
+          <span class="highlight-green">난방기·히트펌프·제습기</span>
+        </h2>
+        <span class="sub-note">🔥 열풍 난방 + 💧 결로 곰팡이병 원천 차단!</span>
+      </div>
+      <div class="bottom-info scene-content">
+        <div class="scene-meta">
+          <div class="channel-title">고효율 스테인리스 열교환기 & 공기열원</div>
+          <p class="channel-desc">사계절 일정한 온·습도 유지로 당도 향상 및 수확량 증대</p>
+        </div>
+        <a href="tel:010-2623-3399" class="cta-banner">
+          <span><i class="fa-solid fa-fire"></i> 난방비 절감 무료 시뮬레이션</span>
+          <i class="fa-solid fa-angle-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scene 4: 정부지원 융자 혜택 -->
+    <div class="scene-layer" id="scene4" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1592417817098-8f3d6910985c?q=80&w=800');">
+      <div class="scene-content">
+        <div class="top-info">
+          <div class="brand-pill"><img src="assets/brand_logo.png" alt="건양에너지"></div>
+          <span class="tag-badge" style="background:#f59e0b;">#농가부담제로 #저리융자</span>
+        </div>
+      </div>
+      <div class="center-caption">
+        <h2 class="hook-text">
+          초기 구입 부담 ZERO!<br>
+          <span class="highlight-yellow">정부 융자 & 부가세 환급</span>
+        </h2>
+        <span class="sub-note">💰 연리 1.5~2.0% 저리 정책자금 + 영세율 환급!</span>
+      </div>
+      <div class="bottom-info scene-content">
+        <div class="scene-meta">
+          <div class="channel-title">지자체 스마트팜 보조사업 연계 서류 지원</div>
+          <p class="channel-desc">농기계 가격집 기준 최대 융자 한도 즉시 산출 안내</p>
+        </div>
+        <a href="tel:010-2623-3399" class="cta-banner">
+          <span><i class="fa-solid fa-calculator"></i> 우리 농가 지원한도 확인하기</span>
+          <i class="fa-solid fa-angle-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scene 5: 엔딩 CTA (명함 정보) -->
+    <div class="scene-layer" id="scene5" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('assets/hero_fruit_orchard.jpg');">
+      <div class="scene-content">
+        <div class="top-info">
+          <div class="brand-pill"><img src="assets/brand_logo.png" alt="건양에너지"></div>
+          <span class="tag-badge">#대표직통 #제주연삼로</span>
+        </div>
+      </div>
+      <div class="center-caption">
+        <h2 class="hook-text">
+          신재생 에너지기업<br>
+          <span class="highlight-yellow">[주]건양에너지</span>
+        </h2>
+        <span class="sub-note" style="line-height:1.6;">
+          📍 제주특별자치도 제주시 연삼로 728<br>
+          ☎️ 064-725-2335 | 📱 <strong>010-2623-3399</strong><br>
+          대표이사 <strong>강 원 경</strong>
+        </span>
+      </div>
+      <div class="bottom-info scene-content">
+        <a href="tel:010-2623-3399" class="cta-banner" style="background: #16a34a;">
+          <span><i class="fa-solid fa-phone-volume"></i> 대표이사 직통 전화 걸기</span>
+          <i class="fa-solid fa-phone"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Shorts Action Bar (우측 인터랙션 버튼) -->
+    <div class="shorts-actions">
+      <div class="action-btn" onclick="toggleLike(this)">
+        <i class="fa-solid fa-heart" id="likeIcon"></i>
+        <span id="likeCount">1.4만</span>
+      </div>
+      <div class="action-btn">
+        <i class="fa-solid fa-comment-dots"></i>
+        <span>328</span>
+      </div>
+      <div class="action-btn" onclick="alert('링크가 복사되었습니다! 농가 밴드나 카톡에 공유해보세요.');">
+        <i class="fa-solid fa-share-nodes"></i>
+        <span>공유</span>
+      </div>
+      <div class="action-btn">
+        <i class="fa-solid fa-rotate" onclick="resetVideo()"></i>
+        <span>처음부터</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- External Controller -->
+  <div class="shorts-control-panel">
+    <button class="ctrl-btn" id="playPauseBtn" onclick="togglePlay()"><i class="fa-solid fa-pause"></i> 일시정지</button>
+    <button class="ctrl-btn" onclick="nextScene()"><i class="fa-solid fa-forward-step"></i> 다음 장면</button>
+    <a href="index.html" class="ctrl-btn"><i class="fa-solid fa-house"></i> 홈페이지 메인으로 이동</a>
+  </div>
+
+  <div class="scene-indicators" id="indicators">
+    <div class="scene-dot active" onclick="goToScene(1)"></div>
+    <div class="scene-dot" onclick="goToScene(2)"></div>
+    <div class="scene-dot" onclick="goToScene(3)"></div>
+    <div class="scene-dot" onclick="goToScene(4)"></div>
+    <div class="scene-dot" onclick="goToScene(5)"></div>
+  </div>
+
+  <script>
+    let currentScene = 1;
+    const totalScenes = 5;
+    const sceneDuration = 5000; // 5초씩 총 25초 숏폼
+    let timer = null;
+    let isPlaying = true;
+
+    function showScene(idx) {
+      currentScene = idx;
+      
+      // Update scene layers
+      for (let i = 1; i <= totalScenes; i++) {
+        const scene = document.getElementById(`scene${i}`);
+        const track = document.getElementById(`track${i}`);
+        const dot = document.querySelectorAll('.scene-dot')[i-1];
+
+        if (i === currentScene) {
+          scene.classList.add('active');
+          track.classList.add('active');
+          track.classList.remove('done');
+          if (dot) dot.classList.add('active');
+        } else if (i < currentScene) {
+          scene.classList.remove('active');
+          track.classList.remove('active');
+          track.classList.add('done');
+          if (dot) dot.classList.remove('active');
+        } else {
+          scene.classList.remove('active');
+          track.classList.remove('active');
+          track.classList.remove('done');
+          if (dot) dot.classList.remove('active');
+        }
+      }
+    }
+
+    function runTimer() {
+      clearInterval(timer);
+      if (!isPlaying) return;
+      timer = setInterval(() => {
+        if (currentScene < totalScenes) {
+          showScene(currentScene + 1);
+        } else {
+          showScene(1); // loop
+        }
+      }, sceneDuration);
+    }
+
+    function togglePlay() {
+      const btn = document.getElementById('playPauseBtn');
+      if (isPlaying) {
+        clearInterval(timer);
+        isPlaying = false;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> 재생';
+      } else {
+        isPlaying = true;
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> 일시정지';
+        runTimer();
+      }
+    }
+
+    function nextScene() {
+      const next = currentScene < totalScenes ? currentScene + 1 : 1;
+      showScene(next);
+      runTimer();
+    }
+
+    function goToScene(idx) {
+      showScene(idx);
+      runTimer();
+    }
+
+    function resetVideo() {
+      showScene(1);
+      runTimer();
+    }
+
+    function toggleLike(btn) {
+      const icon = document.getElementById('likeIcon');
+      const count = document.getElementById('likeCount');
+      if (icon.style.color === 'rgb(239, 68, 68)') {
+        icon.style.color = '#fff';
+        count.innerText = '1.4만';
+      } else {
+        icon.style.color = '#ef4444';
+        count.innerText = '1.4만+';
+      }
+    }
+
+    // Init start
+    showScene(1);
+    runTimer();
+  </script>
+</body>
+</html>
