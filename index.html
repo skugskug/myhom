@@ -6,10 +6,16 @@
   <title>농업용기자재 전문기업 [주]건양에너지 - 농업용 온풍 난방기 히트펌프/제습 냉난방기 무인방제기</title>
   <meta name="description" content="농업용기자재 전문기업 [주]건양에너지(대표이사 강원경). 농업용 온풍 난방기, 히트펌프/제습 냉난방기, 무인방제기, 농업용 유류 난방기, 환풍기, 제습기 전문기업입니다.">
   <link rel="icon" type="image/png" href="assets/logo_symbol.png">
+  <!-- 메인 3D 슬라이드 초기 노출 사진 5장 최우선 프리로드 (1~5초 지연 제거, 즉시 표시) -->
+  <link rel="preload" as="image" href="assets/3d_hero/slide_1.jpg">
+  <link rel="preload" as="image" href="assets/3d_hero/slide_2.jpg">
+  <link rel="preload" as="image" href="assets/3d_hero/slide_3.jpg">
+  <link rel="preload" as="image" href="assets/3d_hero/slide_4.jpg">
+  <link rel="preload" as="image" href="assets/3d_hero/slide_5.jpg">
   <!-- Pretendard Font & FontAwesome Icons -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=webgl1">
+  <link rel="stylesheet" href="style.css?v=webgl3">
 </head>
 <body>
 
@@ -83,25 +89,29 @@
       </div>
     </section>
 
-    <!-- 2. Products Showcase Section: 기존 것 지우고 한 줄로 3가지 (농업용 유류 난방기 / 제습 냉난방기 / 무인방제기) + 각 사진 2개씩 -->
+    <!-- 2. Products Showcase Section: 전체 통합 쇼케이스 박스 + 주력 제품 라인업 확대 및 행간 밀착 디자인 -->
     <section class="products-section section-padding" id="products">
       <div class="container">
-        <div class="section-header text-center">
-          <span class="sub-title">주력 제품 라인업</span>
-          <h2 class="section-title">[주]건양에너지 대표 제품군</h2>
-          <p class="section-desc">농업용 유류 난방기 · 제습 냉난방기(히트펌프) · 무인방제기 3대 핵심 주력 제품군입니다.</p>
-        </div>
+        <div class="products-showcase-frame">
+          <div class="products-header-banner">
+            <div class="section-header text-center">
+              <span class="sub-title">주력 제품 라인업</span>
+              <h2 class="section-title">[주]건양에너지 대표 제품군</h2>
+              <p class="section-desc">농업용 유류 난방기 · 제습 냉난방기(히트펌프) · 무인방제기 3대 핵심 주력 제품군입니다.</p>
+            </div>
 
-        <!-- Filter Tabs -->
-        <div class="product-tabs" id="productTabs">
-          <button class="tab-btn active" data-filter="all">전체보기 (3대 주력 제품군)</button>
-          <button class="tab-btn" data-filter="heater">농업용 유류 난방기</button>
-          <button class="tab-btn" data-filter="dehum">제습 냉난방기</button>
-          <button class="tab-btn" data-filter="sprayer">무인방제기</button>
-        </div>
+            <!-- Filter Tabs -->
+            <div class="product-tabs" id="productTabs">
+              <button class="tab-btn active" data-filter="all">전체보기 (3대 주력 제품군)</button>
+              <button class="tab-btn" data-filter="heater">농업용 유류 난방기</button>
+              <button class="tab-btn" data-filter="dehum">제습 냉난방기</button>
+              <button class="tab-btn" data-filter="sprayer">무인방제기</button>
+            </div>
+          </div>
 
-        <!-- Product Cards Grid: 3칸 한 줄 (3 columns in 1 single row, 2 photos per card) -->
-        <div class="products-grid products-grid-three">
+          <div class="products-showcase-body">
+            <!-- Product Cards Grid: 3칸 한 줄 (3 columns in 1 single row, 2 photos per card) -->
+            <div class="products-grid products-grid-three">
 
           <!-- 1) 농업용 유류 난방기 (사진 2개) -->
           <article class="product-card" data-category="heater">
@@ -199,6 +209,8 @@
             </div>
           </article>
 
+            </div>
+          </div>
         </div>
 
         <!-- 3 & 4. 제품사양 (높이 60%로 슬림화, 좌우 높이 맞춤, 형식명 등 한줄 표시) + 제품 특징 및 적용분야 -->
@@ -891,7 +903,6 @@
     </div>
   </div>
 
-  <script src="assets/3d_hero/slides_data.js?v=webgl1"></script>
-  <script src="main.js?v=webgl1"></script>
+  <script src="main.js?v=webgl3"></script>
 </body>
 </html>

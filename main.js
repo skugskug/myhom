@@ -41,10 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return (CAMERA - 1 + Math.cos(bend)) / (2 * CAMERA * Math.sin(bend));
     }
 
-    function measure(width, height, tile, aspect, gap, bend) {
+    function measure(width, height, tile, aspect, gap, bend, maxW) {
+      const limitW = maxW || MAX_WIDTH;
       const h = Math.min(
         (tile / 100) * height,
-        ((MAX_WIDTH / 100) * width) / aspect
+        ((limitW / 100) * width) / aspect
       );
       const radius = width * arc(bend);
       if (!(h > 0) || !(radius > 0)) {
@@ -196,9 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
         tileAspect: gl.getUniformLocation(prog, 'uTileAspect')
       };
 
-      // 원본 고화질 텍스처 로드 (Mipmap + 16x Anisotropic Filtering으로 확대/축소 모두 원본 화질 유지)
-      const dataUrls = window.TGH_SLIDE_DATA_URLS || [];
-      const textures = TGH_IMAGES.map((item, idx) => {
+      // 원본 고화질 텍스처 즉시 로드:
+      // - 인터넷(https://www.geonyang.shop) 접속 시: 대용량 slides_data.js를 기다리지 않고 <link rel="preload">된 이미지를 0.1초 만에 즉시 병렬 로드
+      // - 로컬 PC(file://) 열람 시에만 slides_data.js를 동적 로드하여 브라우저 보안 제한(CORS) 우회
+      const isFileProtocol = window.location.protocol === 'file:';
+      const textures = TGH_IMAGES.map((item) => {
         const tex = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.texImage2D(
@@ -212,13 +215,16 @@ document.addEventListener('DOMContentLoaded', () => {
           gl.UNSIGNED_BYTE,
           new Uint8Array([241, 245, 249, 255])
         );
+        return { tex, aspect: 16 / 9, loaded: false, src: item.src };
+      });
 
-        const entry = { tex, aspect: 16 / 9, loaded: false };
+      function bindImageToTexture(entry, imgSource) {
         const im = new Image();
+        im.decoding = 'async';
         im.onload = () => {
           entry.aspect = (im.naturalWidth || 16) / (im.naturalHeight || 9);
           entry.loaded = true;
-          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.bindTexture(gl.TEXTURE_2D, entry.tex);
           gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -235,9 +241,22 @@ document.addEventListener('DOMContentLoaded', () => {
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
           }
         };
-        im.src = dataUrls[idx] || item.src;
-        return entry;
-      });
+        im.src = imgSource;
+      }
+
+      if (!isFileProtocol) {
+        textures.forEach((entry) => bindImageToTexture(entry, entry.src));
+      } else if (window.TGH_SLIDE_DATA_URLS && window.TGH_SLIDE_DATA_URLS.length) {
+        textures.forEach((entry, idx) => bindImageToTexture(entry, window.TGH_SLIDE_DATA_URLS[idx] || entry.src));
+      } else {
+        const script = document.createElement('script');
+        script.src = 'assets/3d_hero/slides_data.js';
+        script.onload = () => {
+          const urls = window.TGH_SLIDE_DATA_URLS || [];
+          textures.forEach((entry, idx) => bindImageToTexture(entry, urls[idx] || entry.src));
+        };
+        document.head.appendChild(script);
+      }
 
       let viewW = 1280;
       let viewH = 500;
@@ -245,8 +264,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       function updateSize() {
         const rect = heroEl.getBoundingClientRect();
-        viewW = Math.max(320, rect.width || 1280);
-        viewH = Math.max(240, rect.height || 500);
+        viewW = Math.max(300, rect.width || window.innerWidth || 1280);
+        viewH = Math.max(200, rect.height || 500);
         // 초고화질 렌더링을 위해 최소 2배 슈퍼샘플링(4K급 버퍼) 적용
         const dpr = Math.min(2.5, Math.max(window.devicePixelRatio || 1, 2.0));
         const targetW = Math.round(viewW * dpr);
@@ -256,8 +275,13 @@ document.addEventListener('DOMContentLoaded', () => {
           canvas.height = targetH;
           gl.viewport(0, 0, targetW, targetH);
         }
-        const bend = (Math.min(85, Math.max(5, tghConfig.curve)) * Math.PI) / 180;
-        layout = measure(viewW, viewH, tghConfig.tileHeight, tghConfig.aspectRatio, tghConfig.gap, bend);
+        // PC 화면(>768px)은 기존 규격 100% 동일 유지, 모바일 화면(<=768px)만 화면 폭에 맞게 비율 최적화
+        const isMobile = viewW <= 768;
+        const activeCurve = isMobile ? 58 : tghConfig.curve;
+        const activeTileH = isMobile ? 50 : tghConfig.tileHeight;
+        const activeMaxW = isMobile ? 64 : MAX_WIDTH;
+        const bend = (Math.min(85, Math.max(5, activeCurve)) * Math.PI) / 180;
+        layout = measure(viewW, viewH, activeTileH, tghConfig.aspectRatio, tghConfig.gap, bend, activeMaxW);
       }
 
       updateSize();
