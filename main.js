@@ -275,11 +275,15 @@ document.addEventListener('DOMContentLoaded', () => {
           canvas.height = targetH;
           gl.viewport(0, 0, targetW, targetH);
         }
-        // PC 화면(>768px)은 기존 규격 100% 동일 유지, 모바일 화면(<=768px)만 화면 폭에 맞게 비율 최적화
+        // PC 화면(>768px)은 기존 규격 100% 동일 유지, 모바일 화면(<=768px)만 화면 폭(360px~)에 맞게 비율 최적화
         const isMobile = viewW <= 768;
-        const activeCurve = isMobile ? 58 : tghConfig.curve;
-        const activeTileH = isMobile ? 50 : tghConfig.tileHeight;
-        const activeMaxW = isMobile ? 64 : MAX_WIDTH;
+        const activeFade = isMobile ? 4 : tghConfig.fade;
+        const activeMask = `linear-gradient(90deg,transparent,#000 ${activeFade}%,#000 ${100 - activeFade}%,transparent)`;
+        stageEl.style.maskImage = activeMask;
+        stageEl.style.webkitMaskImage = activeMask;
+        const activeCurve = isMobile ? 42 : tghConfig.curve;
+        const activeTileH = isMobile ? 56 : tghConfig.tileHeight;
+        const activeMaxW = isMobile ? 68 : MAX_WIDTH;
         const bend = (Math.min(85, Math.max(5, activeCurve)) * Math.PI) / 180;
         layout = measure(viewW, viewH, activeTileH, tghConfig.aspectRatio, tghConfig.gap, bend, activeMaxW);
       }
@@ -433,6 +437,74 @@ document.addEventListener('DOMContentLoaded', () => {
     drawerLinks.forEach((link) => {
       link.addEventListener('click', closeDrawer);
     });
+    if (mobileDrawer) {
+      mobileDrawer.addEventListener('click', (e) => {
+        if (e.target === mobileDrawer) closeDrawer();
+      });
+    }
+  }
+
+  // --- 5-2. Mobile Hero Slider Dots & Patent/Product Image Lightbox ---
+  const mHeroSlider = document.getElementById('mHeroSlider');
+  const mHeroDots = document.getElementById('mHeroDots');
+  if (mHeroSlider && mHeroDots) {
+    const slides = Array.from(mHeroSlider.querySelectorAll('.m-slide'));
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'm-hero-dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `${idx + 1}번 사진 보기`);
+      dot.addEventListener('click', () => {
+        slides[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+      mHeroDots.appendChild(dot);
+    });
+    const dotEls = Array.from(mHeroDots.querySelectorAll('.m-hero-dot'));
+    let scrollTick = null;
+    mHeroSlider.addEventListener('scroll', () => {
+      if (scrollTick) return;
+      scrollTick = requestAnimationFrame(() => {
+        scrollTick = null;
+        const center = mHeroSlider.scrollLeft + mHeroSlider.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        });
+        dotEls.forEach((d, i) => d.classList.toggle('active', i === bestIdx));
+      });
+    }, { passive: true });
+  }
+
+  // 특허증·제품 이미지 탭하면 크게 보기 (라이트박스)
+  const zoomableImgs = document.querySelectorAll('.patent-img-frame img, .dual-thumb-item img');
+  if (zoomableImgs.length) {
+    const lb = document.createElement('div');
+    lb.className = 'm-lightbox';
+    lb.innerHTML = `
+      <button type="button" class="m-lightbox-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <img class="m-lightbox-img" src="" alt="">
+      <p class="m-lightbox-cap"></p>
+    `;
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector('.m-lightbox-img');
+    const lbCap = lb.querySelector('.m-lightbox-cap');
+    const closeLb = () => {
+      lb.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+    lb.querySelector('.m-lightbox-close').addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    zoomableImgs.forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
   }
 
   // --- 6. Quotation Inquiry Modal ---
@@ -543,9 +615,9 @@ document.addEventListener('DOMContentLoaded', () => {
     list.unshift(record);
     saveInquiries(list);
 
-    // Send real-time email notification to kwk7701@hanmail.net via FormSubmit AJAX API
+    // Send real-time email notification to kykw3399@naver.com via FormSubmit AJAX API
     try {
-      await fetch('https://formsubmit.co/ajax/kwk7701@hanmail.net', {
+      await fetch('https://formsubmit.co/ajax/kykw3399@naver.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({

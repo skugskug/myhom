@@ -1,0 +1,1659 @@
+/* ==========================================================================
+   (주)건양에너지 — 모바일 전용 완전 신규 스타일시트 (mobile.css)
+   - PC 화면(769px 이상)은 절대 변경하지 않습니다.
+   - 모든 모바일 레이아웃·타이포·이미지·버튼·여백 규칙은 @media (max-width: 768px) 안에 작성합니다.
+   ========================================================================== */
+
+/* PC(769px 이상)에서는 모바일 전용 마크업과 라이트박스만 숨김 */
+@media (min-width: 769px) {
+  .m-only {
+    display: none !important;
+  }
+  .m-lightbox {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   모바일 전용 반응형 규칙 (768px 이하)
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --m-blue: #004ea2;
+    --m-navy: #0f172a;
+    --m-red: #d9232e;
+    --m-green: #15803d;
+    --m-ink: #111827;
+    --m-sub: #475569;
+    --m-muted: #64748b;
+    --m-bg: #f5f7fb;
+    --m-card: #ffffff;
+    --m-line: #e2e8f0;
+    --m-radius: 16px;
+    --m-appbar-h: 60px;
+    --m-ctabar-h: 72px;
+  }
+
+  /* PC 전용 요소 숨김 / 모바일 전용 요소 표시 */
+  .pc-only {
+    display: none !important;
+  }
+  .m-only {
+    display: block !important;
+  }
+  span.m-only,
+  br.m-only {
+    display: inline !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     0. 전역 여백 · 가로 스크롤 원천 차단 · 가독성 타이포그래피
+     ------------------------------------------------------------------------ */
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    color: var(--m-ink) !important;
+    background: #ffffff !important;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    padding-top: var(--m-appbar-h) !important;
+    padding-bottom: calc(var(--m-ctabar-h) + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: calc(var(--m-appbar-h) + 14px);
+  }
+
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  .section-padding {
+    padding: 52px 0 !important;
+  }
+
+  .bg-light {
+    background: var(--m-bg) !important;
+  }
+
+  /* 모든 이미지 기본 폭 제한 (가로 넘침 방지) */
+  img {
+    max-width: 100% !important;
+    height: auto;
+  }
+
+  /* PC 하단 고정바 숨김 (모바일 전용 원터치 상담바 사용) */
+  .bottom-sticky-inquiry {
+    display: none !important;
+  }
+
+  /* 이미지 전체화면 확대 라이트박스 */
+  .m-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.94);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    backdrop-filter: blur(6px);
+  }
+  .m-lightbox.active {
+    display: flex !important;
+  }
+  .m-lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .m-lightbox-img {
+    max-width: 96vw !important;
+    max-height: 76vh !important;
+    object-fit: contain !important;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .m-lightbox-cap {
+    margin-top: 14px;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. 모바일 상단 고정 앱바 & 햄버거 메뉴 (.m-appbar / .m-drawer)
+     ------------------------------------------------------------------------ */
+  .m-appbar.m-only {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--m-appbar-h);
+    padding: 0 16px 0 20px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--m-line);
+    z-index: 1200;
+  }
+
+  .m-appbar-logo {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .m-appbar-logo img {
+    height: 28px !important;
+    width: auto !important;
+    max-width: 150px !important;
+    object-fit: contain;
+  }
+
+  .m-appbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .m-appbar-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--m-blue);
+    color: #ffffff !important;
+    font-size: 0.88rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .m-appbar-menu {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--m-line);
+    background: #f8fafc;
+    color: var(--m-navy);
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* 햄버거 슬라이드 드로어 */
+  .m-drawer.m-only {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    background: rgba(15, 23, 42, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .m-drawer.m-only.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .m-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(86vw, 330px);
+    height: 100%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+  }
+  .m-drawer.active .m-drawer-panel {
+    transform: translateX(0);
+  }
+
+  .m-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--m-line);
+  }
+  .m-drawer-head img {
+    height: 26px !important;
+    width: auto !important;
+  }
+  .m-drawer-close {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--m-line);
+    background: #f8fafc;
+    color: var(--m-navy);
+    font-size: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .m-drawer-links {
+    padding: 12px 14px;
+    flex: 1;
+  }
+  .m-drawer-links li + li {
+    border-top: 1px solid #f1f5f9;
+  }
+  .m-drawer-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 12px 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--m-navy);
+    border-radius: 12px;
+  }
+  .m-drawer-links a i {
+    width: 24px;
+    text-align: center;
+    color: var(--m-blue);
+    font-size: 1.05rem;
+  }
+
+  .m-drawer-contact {
+    padding: 18px 16px;
+    background: var(--m-bg);
+    border-top: 1px solid var(--m-line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .m-drawer-tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--m-line);
+    color: var(--m-navy);
+    font-size: 0.96rem;
+    font-weight: 800;
+  }
+  .m-drawer-tel.is-hp {
+    color: var(--m-green);
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+  }
+
+  /* 공용 모바일 터치 버튼 (최소 높이 50px) */
+  .m-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: none;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    width: 100%;
+  }
+  .m-btn-blue {
+    background: var(--m-blue);
+    color: #ffffff !important;
+  }
+  .m-btn-red {
+    background: var(--m-red);
+    color: #ffffff !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. 모바일 히어로 섹션 (사진 잘림 0% · 풀폭 슬라이더 · 넉넉한 여백)
+     ------------------------------------------------------------------------ */
+  .tgh-hero-section {
+    padding: 24px 0 32px !important;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 72%) !important;
+    overflow: hidden !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .tgh-corner-logo,
+  .tgh-header-block,
+  .tgh-cylinder-viewport {
+    display: none !important;
+  }
+
+  .tgh-hero-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 20px !important;
+    margin: 0 !important;
+  }
+
+  .m-hero {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .m-hero-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+  }
+  .m-hero-badges span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--m-navy);
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+  .m-hero-badges img,
+  .m-hero-badges i {
+    display: none !important;
+  }
+
+  .m-hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    font-family: 'RiaSans', 'Ria Sans ExtraBold', 'Pretendard', sans-serif;
+    font-size: 1.93rem;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+  .m-hero-title .t-red {
+    color: #e50012;
+  }
+  .m-hero-title .t-blue {
+    color: #004ea2;
+  }
+
+  .m-hero-lead {
+    font-size: 0.96rem;
+    color: var(--m-sub);
+    line-height: 1.58;
+    text-align: center;
+    word-break: keep-all;
+    margin: 0;
+  }
+
+  /* 히어로 슬라이더: 1장씩 100% 폭으로 보여주고 사진 전체가 잘리지 않게(contain) */
+  .m-hero-slider {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 4px;
+  }
+  .m-hero-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .m-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    background: #ffffff;
+    border-radius: var(--m-radius);
+    overflow: hidden;
+    border: 1px solid var(--m-line);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    margin: 0;
+  }
+  .m-slide img {
+    width: 100% !important;
+    aspect-ratio: 16 / 10;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: #f1f5f9 !important;
+    display: block;
+  }
+  .m-slide figcaption {
+    padding: 11px 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--m-navy);
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .m-hero-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: -4px;
+  }
+  .m-hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .m-hero-dot.active {
+    width: 22px;
+    background: var(--m-blue);
+  }
+
+  /* 히어로 버튼: 위아래 1열로 큼직하게 배치 (손가락 터치 최적화) */
+  .m-hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. 빠른 메뉴 4칸 (.quick-bar-section) — 가로 4칸 → 세로 1열 스택 카드
+     ------------------------------------------------------------------------ */
+  .quick-bar-section {
+    margin-top: 0 !important;
+    padding: 8px 0 32px !important;
+    background: #ffffff !important;
+  }
+
+  .quick-bar-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .quick-item {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+    min-height: 64px !important;
+    padding: 14px 16px !important;
+    background: var(--m-bg) !important;
+    border: 1px solid var(--m-line) !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .quick-item:nth-child(2n),
+  .quick-item:nth-child(n+3) {
+    border: 1px solid var(--m-line) !important;
+  }
+
+  .quick-icon {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 1.1rem !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: var(--m-blue) !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+
+  .quick-text {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .quick-text strong {
+    display: block;
+    font-size: 0.98rem !important;
+    font-weight: 800 !important;
+    color: var(--m-navy) !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    margin-bottom: 3px;
+  }
+  .quick-text span {
+    display: block;
+    font-size: 0.84rem !important;
+    color: var(--m-sub) !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+  }
+  .quick-arrow {
+    display: inline-flex !important;
+    color: var(--m-muted) !important;
+    font-size: 1rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. 공통 섹션 헤더 타이포그래피
+     ------------------------------------------------------------------------ */
+  .section-header {
+    margin-bottom: 24px !important;
+    text-align: left !important;
+  }
+  .sub-title {
+    display: inline-block !important;
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    color: var(--m-blue) !important;
+    margin-bottom: 6px !important;
+  }
+  .section-title {
+    font-size: 1.5rem !important;
+    font-weight: 900 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.02em;
+    color: var(--m-navy) !important;
+    word-break: keep-all !important;
+    margin-bottom: 8px !important;
+  }
+  .section-desc {
+    font-size: 0.94rem !important;
+    line-height: 1.58 !important;
+    color: var(--m-sub) !important;
+    word-break: keep-all !important;
+    margin: 0 !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. 3대 주력 제품 (.products-section) — 1열 세로 스택 + 무잘림 큰 사진
+     ------------------------------------------------------------------------ */
+  .products-section {
+    padding: 44px 0 52px !important;
+    background: var(--m-bg) !important;
+  }
+
+  .products-showcase-frame {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 28px !important;
+  }
+
+  .products-header-banner {
+    background: transparent !important;
+    padding: 0 0 18px !important;
+    border: none !important;
+  }
+  .products-header-banner .section-header {
+    text-align: center !important;
+    margin-bottom: 16px !important;
+  }
+  .products-header-banner .sub-title {
+    color: var(--m-red) !important;
+    font-size: 0.84rem !important;
+  }
+  .products-header-banner .section-title {
+    color: var(--m-navy) !important;
+    font-size: 1.52rem !important;
+  }
+  .products-header-banner .section-desc {
+    color: var(--m-sub) !important;
+    font-size: 0.94rem !important;
+  }
+
+  /* 필터 탭: 2×2 큼직한 터치 버튼 (높이 48px) */
+  .products-header-banner .product-tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .products-header-banner .tab-btn {
+    min-height: 48px !important;
+    padding: 10px 8px !important;
+    font-size: 0.9rem !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: var(--m-navy) !important;
+    white-space: nowrap !important;
+  }
+  .products-header-banner .tab-btn.active {
+    background: var(--m-blue) !important;
+    border-color: var(--m-blue) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 78, 162, 0.2) !important;
+  }
+
+  .products-showcase-body {
+    padding: 0 !important;
+  }
+
+  .products-grid.products-grid-three {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 22px !important;
+  }
+
+  .product-card {
+    background: #ffffff !important;
+    border-radius: var(--m-radius) !important;
+    border: 1px solid var(--m-line) !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+
+  /* 배지: 사진 위에 겹치지 않도록 상단 중앙 정렬 */
+  .card-badge {
+    position: static !important;
+    display: block !important;
+    margin: 16px auto 0 !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    padding: 5px 14px !important;
+    border-radius: 999px !important;
+    width: fit-content !important;
+    text-align: center !important;
+  }
+
+  /* 제품 사진 2장: 좁은 2열 대신 위아래 1열로 100% 동일 가로폭 확대 (절대 잘림 없음) */
+  .card-dual-thumbs {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 12px 16px 4px !important;
+    background: #ffffff !important;
+  }
+
+  .dual-thumb-item {
+    display: flex !important;
+    flex-direction: column !important;
+    aspect-ratio: auto !important;
+    width: 100% !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #f8fafc !important;
+  }
+
+  .dual-thumb-item img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: #f8fafc !important;
+    padding: 0 !important;
+  }
+
+  .thumb-caption {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    background: #f1f5f9 !important;
+    color: var(--m-navy) !important;
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    padding: 8px 10px !important;
+    text-align: center !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+  }
+
+  .card-body {
+    padding: 16px 16px 20px !important;
+  }
+  .card-cat {
+    display: block;
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    color: var(--m-blue) !important;
+    margin-bottom: 6px !important;
+    text-align: center !important;
+    word-break: keep-all !important;
+  }
+  .card-title {
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+    color: var(--m-navy) !important;
+    margin-bottom: 8px !important;
+    text-align: center !important;
+  }
+  .card-info {
+    font-size: 0.94rem !important;
+    line-height: 1.56 !important;
+    color: var(--m-sub) !important;
+    margin-bottom: 14px !important;
+    text-align: center !important;
+    word-break: keep-all !important;
+  }
+
+  .spec-list {
+    background: var(--m-bg) !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 16px !important;
+    border: 1px solid #e2e8f0;
+  }
+  .spec-list li {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    padding: 8px 0 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.42 !important;
+    border-bottom: 1px dashed #dbe3ee;
+  }
+  .spec-list li:last-child {
+    border-bottom: none;
+  }
+  .spec-list span {
+    font-size: 0.78rem !important;
+    color: var(--m-muted) !important;
+    font-weight: 700 !important;
+  }
+  .spec-list strong {
+    font-size: 0.94rem !important;
+    color: var(--m-ink) !important;
+    font-weight: 800 !important;
+    text-align: left !important;
+    word-break: keep-all !important;
+  }
+
+  /* 카드 버튼: 위아래 1열 큼직한 48px 터치 버튼 */
+  .card-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .btn-card-more,
+  .btn-card-inquire {
+    width: 100% !important;
+    min-height: 48px !important;
+    font-size: 0.94rem !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px;
+    padding: 0 14px !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. 제품사양 비교표 & 적용분야 (.heater-detail-box)
+     ------------------------------------------------------------------------ */
+  .heater-detail-box {
+    background: #ffffff !important;
+    border-radius: var(--m-radius) !important;
+    border: 1px solid var(--m-line) !important;
+    padding: 20px 16px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+  }
+
+  .specs-dual-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+
+  .specs-dual-grid .heater-spec-table-wrap,
+  .side-spec-card {
+    background: #ffffff !important;
+    border: 1px solid var(--m-line) !important;
+    border-radius: 14px !important;
+    padding: 16px 14px !important;
+  }
+
+  .specs-dual-grid .spec-table-title {
+    font-size: 1.05rem !important;
+    font-weight: 900 !important;
+    color: var(--m-navy) !important;
+    margin-bottom: 8px !important;
+    line-height: 1.38 !important;
+  }
+  .specs-dual-grid .spec-table-title i {
+    display: none !important;
+  }
+  .spec-title-sub {
+    font-size: 0.82rem !important;
+    color: var(--m-sub) !important;
+    margin-top: 3px !important;
+  }
+
+  /* PC용 5열 유류난방기 표 숨김 → 모바일 3모델 비교표(.m-spec-compare) 사용 */
+  .heater-spec-table-wrap .table-responsive {
+    display: none !important;
+  }
+
+  .m-spec-compare.m-only {
+    display: block !important;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+  }
+
+  .m-compare {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+  }
+  .m-compare thead th {
+    background: var(--m-navy);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 800;
+    padding: 11px 6px;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .m-compare thead th:last-child {
+    border-right: none;
+  }
+  .m-compare tr.m-compare-label th {
+    background: #eef4fb;
+    color: var(--m-navy);
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-align: left;
+    padding: 8px 12px;
+    border-top: 1px solid #d5e0ee;
+  }
+  .m-compare tr.m-compare-label th small {
+    color: var(--m-muted);
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  .m-compare tbody td {
+    background: #ffffff;
+    color: var(--m-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 4px;
+    line-height: 1.35;
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    word-break: keep-all;
+  }
+  .m-compare tbody td:last-child {
+    border-right: none;
+  }
+  .m-compare tbody td small {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--m-muted);
+    font-weight: 600;
+  }
+  .m-compare tr.is-key td {
+    color: var(--m-blue);
+    font-weight: 900;
+    font-size: 0.94rem;
+    background: #fafcff;
+  }
+
+  .table-note {
+    font-size: 0.82rem !important;
+    color: var(--m-muted) !important;
+    margin-top: 10px !important;
+    line-height: 1.5 !important;
+    word-break: keep-all !important;
+  }
+
+  /* 제습 냉난방기 4열 표 → 모바일 2열 풀폭 스택 */
+  .side-spec-subtitle {
+    font-size: 0.88rem !important;
+    color: var(--m-sub) !important;
+    margin-bottom: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .specs-dual-grid .heater-spec-table.compact-spec-table,
+  .compact-spec-table {
+    display: block !important;
+    width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+  .compact-spec-table thead {
+    display: none !important;
+  }
+  .compact-spec-table tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+  .compact-spec-table tbody tr {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+  .specs-dual-grid .heater-spec-table.compact-spec-table tbody td,
+  .compact-spec-table tbody td {
+    display: flex !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 11px 12px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-right: none !important;
+    text-align: left !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+  }
+  .specs-dual-grid .heater-spec-table.compact-spec-table tbody td.spec-label,
+  .compact-spec-table tbody td.spec-label {
+    background: #eef4fb !important;
+    color: var(--m-navy) !important;
+    font-weight: 800 !important;
+    justify-content: center !important;
+    border-right: 1px solid #dbe3ee !important;
+  }
+  .specs-dual-grid .heater-spec-table.compact-spec-table tbody td:not(.spec-label),
+  .compact-spec-table tbody td:not(.spec-label) {
+    background: #ffffff !important;
+    font-weight: 700 !important;
+    color: var(--m-ink) !important;
+  }
+
+  .pdf-bullet-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pdf-bullet-box li {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    background: var(--m-bg) !important;
+    border-radius: 10px !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+    min-width: 0 !important;
+  }
+  .pdf-bullet-box li strong {
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+  .pdf-bullet-box li i {
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* 5종 과수 배너: 화면 폭 100%에 맞춰 잘림 없이 표시 */
+  .pdf-feature-section {
+    margin-top: 20px !important;
+    padding: 18px 14px !important;
+    background: var(--m-bg) !important;
+    border-radius: 14px !important;
+    border: 1px solid var(--m-line) !important;
+  }
+  .pdf-feature-header h4 {
+    font-size: 1.08rem !important;
+    font-weight: 900 !important;
+    color: var(--m-navy) !important;
+    margin-bottom: 6px !important;
+  }
+  .pdf-feature-lead {
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+    color: var(--m-sub) !important;
+    margin-bottom: 12px !important;
+  }
+
+  .pdf-crops-banner-wrap {
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+  .pdf-crops-banner-wrap img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  .m-swipe-hint.m-only {
+    display: none !important;
+  }
+
+  .pdf-crops-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+    justify-content: flex-start !important;
+  }
+  .pdf-crop-item {
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: var(--m-navy) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. 8대 기술력 & 특허증 3종 (.patents-credentials-section) — 1열 세로 스택
+     ------------------------------------------------------------------------ */
+  .credentials-top-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 22px !important;
+  }
+
+  .credentials-eight-box,
+  .patents-showcase-box {
+    padding: 22px 18px !important;
+    border-radius: var(--m-radius) !important;
+    background: #ffffff !important;
+    border: 1px solid var(--m-line) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+  }
+
+  .credentials-main-title,
+  .patents-box-header h3 {
+    font-size: 1.32rem !important;
+    font-weight: 900 !important;
+    line-height: 1.32 !important;
+    color: var(--m-navy) !important;
+    margin-bottom: 8px !important;
+  }
+
+  .patents-box-header p {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    color: var(--m-sub) !important;
+  }
+
+  .eight-items-container {
+    padding-left: 0 !important;
+    margin-top: 14px !important;
+  }
+  .eight-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .eight-items-list li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    color: var(--m-ink) !important;
+    padding: 10px 12px !important;
+    background: var(--m-bg) !important;
+    border-radius: 10px !important;
+  }
+  .bullseye-icon {
+    color: var(--m-blue) !important;
+    flex-shrink: 0;
+  }
+  .kc-inline-wrap {
+    display: block !important;
+  }
+  .kc-top-line {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+  }
+  .kc-mark-img {
+    height: 18px !important;
+    width: auto !important;
+    display: inline-block !important;
+    vertical-align: middle;
+    margin-right: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .pdf-cert-highlight-banner {
+    margin-top: 18px !important;
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+  .cert-highlight-lines strong {
+    display: block;
+    font-size: 0.94rem !important;
+    line-height: 1.48 !important;
+  }
+  .cert-company-sign {
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+    gap: 10px !important;
+  }
+  .cert-company-sign .sign-logo {
+    height: 30px !important;
+    width: auto !important;
+  }
+  .sign-text p {
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* 특허증 3종: 가로 스크롤 없이 위아래 1열로 큼직하게 쌓기 (무잘림 + 탭하면 확대) */
+  .patents-three-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    margin-top: 16px !important;
+  }
+
+  .patent-item-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 14px !important;
+    background: var(--m-bg) !important;
+    border: 1px solid var(--m-line) !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+  }
+
+  .patent-img-frame {
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    border-radius: 10px !important;
+    border: 1px solid #dbe3ee !important;
+    padding: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: zoom-in;
+  }
+  .patent-img-frame img {
+    width: 100% !important;
+    max-height: 320px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .patent-caption-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .patent-reg-no {
+    display: block !important;
+    text-align: center !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+  }
+  .patent-caption-text {
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    color: var(--m-ink) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. FTA 보조사업 · 정부지원 (.subsidies-section)
+     ------------------------------------------------------------------------ */
+  .subsidies-section {
+    background: #ffffff !important;
+  }
+  .subsidies-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  .subsidy-card {
+    padding: 20px 18px !important;
+    border-radius: var(--m-radius) !important;
+    border: 1px solid var(--m-line) !important;
+    background: var(--m-bg) !important;
+    box-shadow: none !important;
+  }
+  .subsidy-card h4 {
+    font-size: 1.12rem !important;
+    font-weight: 900 !important;
+    color: var(--m-navy) !important;
+    margin-bottom: 8px !important;
+    word-break: keep-all !important;
+  }
+  .subsidy-card p {
+    font-size: 0.92rem !important;
+    line-height: 1.58 !important;
+    color: var(--m-sub) !important;
+    word-break: keep-all !important;
+  }
+  .sub-check-list li {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    word-break: keep-all !important;
+  }
+
+  .subsidy-callout {
+    margin-top: 20px !important;
+    padding: 22px 18px !important;
+    border-radius: var(--m-radius) !important;
+    text-align: left !important;
+    align-items: stretch !important;
+  }
+  .callout-text strong {
+    display: block;
+    font-size: 1.06rem !important;
+    line-height: 1.44 !important;
+    margin-bottom: 8px;
+    word-break: keep-all !important;
+  }
+  .callout-text span {
+    display: block;
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+    word-break: keep-all !important;
+  }
+  .subsidy-callout .btn {
+    width: 100% !important;
+    min-height: 52px !important;
+    font-size: 0.98rem !important;
+    border-radius: 12px !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     9. 본사 · 제조공장 안내 (.network-section)
+     ------------------------------------------------------------------------ */
+  .hq-showcase-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+  .hq-info-card,
+  .hq-facility-card {
+    border-radius: var(--m-radius) !important;
+    overflow: hidden !important;
+  }
+  .hq-card-header,
+  .hq-card-body,
+  .facility-card-inner {
+    padding: 20px 18px !important;
+  }
+  .hq-company-name {
+    font-size: 1.32rem !important;
+  }
+  .hq-ceo {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hq-sep {
+    display: none !important;
+  }
+  .hq-ceo-item {
+    display: block !important;
+  }
+  .hq-contact-item {
+    padding: 14px !important;
+    gap: 12px !important;
+    border-radius: 12px !important;
+  }
+  .contact-label {
+    font-size: 0.82rem !important;
+  }
+  .contact-value {
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+  }
+  .contact-hint {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+  .email-single-line {
+    font-size: 0.92rem !important;
+    word-break: break-all !important;
+  }
+
+  /* 지도 버튼: 위아래 1열 큼직한 50px 터치 버튼 */
+  .hq-map-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin-top: 16px !important;
+  }
+  .btn-map {
+    width: 100% !important;
+    min-height: 50px !important;
+    font-size: 0.94rem !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+  }
+
+  .facility-card-inner h3 {
+    font-size: 1.24rem !important;
+    line-height: 1.36 !important;
+    word-break: keep-all !important;
+  }
+  .facility-intro {
+    font-size: 0.92rem !important;
+    line-height: 1.58 !important;
+    word-break: keep-all !important;
+  }
+  .pillar-box {
+    padding: 14px !important;
+    gap: 12px !important;
+  }
+  .pillar-content h4 {
+    font-size: 1rem !important;
+    word-break: keep-all !important;
+  }
+  .pillar-content p {
+    font-size: 0.88rem !important;
+    line-height: 1.52 !important;
+    word-break: keep-all !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     10. 고객지원 & 자료실 (.support-section)
+     ------------------------------------------------------------------------ */
+  .support-section {
+    background: #ffffff !important;
+  }
+  .support-box {
+    background: linear-gradient(145deg, #0f172a 0%, #004ea2 100%) !important;
+    color: #ffffff !important;
+    padding: 26px 18px !important;
+    border-radius: var(--m-radius) !important;
+    gap: 20px !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16) !important;
+  }
+  .support-left .sub-title {
+    color: #93c5fd !important;
+  }
+  .support-left h2 {
+    color: #ffffff !important;
+    font-size: 1.42rem !important;
+    line-height: 1.34 !important;
+    margin-bottom: 10px !important;
+  }
+  .support-left p {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.58 !important;
+    margin-bottom: 16px !important;
+  }
+  .support-dl-btn {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.36) !important;
+    color: #ffffff !important;
+    min-height: 52px !important;
+    padding: 14px 16px !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    line-height: 1.42 !important;
+  }
+  .cs-card {
+    padding: 22px 18px !important;
+    border-radius: 14px !important;
+  }
+  .cs-num {
+    font-size: 1.58rem !important;
+  }
+  .cs-card .btn-block {
+    min-height: 52px !important;
+    font-size: 0.98rem !important;
+    border-radius: 12px !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     11. 푸터 (.main-footer)
+     ------------------------------------------------------------------------ */
+  .footer-top {
+    padding: 36px 0 28px !important;
+  }
+  .footer-links-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+  .footer-logo-img {
+    height: 32px !important;
+    width: auto !important;
+  }
+  .f-desc,
+  .f-time-txt,
+  .f-legal-info p {
+    font-size: 0.86rem !important;
+    line-height: 1.65 !important;
+    word-break: keep-all !important;
+  }
+  .f-col h4 {
+    font-size: 1rem !important;
+    margin-bottom: 10px !important;
+  }
+  .f-col ul li a {
+    display: inline-block;
+    padding: 4px 0;
+    font-size: 0.9rem !important;
+    line-height: 1.48 !important;
+  }
+  .footer-bottom {
+    padding: 20px 0 28px !important;
+    text-align: left !important;
+  }
+  .f-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 14px !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     12. 모바일 하단 고정 원터치 상담 바 (.m-cta-bar) — 54px 큰 터치 버튼
+     ------------------------------------------------------------------------ */
+  .m-cta-bar.m-only {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1250;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--m-line);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.1);
+  }
+
+  .m-cta-call,
+  .m-cta-quote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 54px;
+    border-radius: 14px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0 10px;
+  }
+  .m-cta-call {
+    background: var(--m-blue);
+    color: #ffffff !important;
+  }
+  .m-cta-quote {
+    background: var(--m-red);
+    color: #ffffff !important;
+  }
+  .m-cta-call i,
+  .m-cta-quote i {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+  .m-cta-call span,
+  .m-cta-quote span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+  .m-cta-call strong,
+  .m-cta-quote strong {
+    font-size: 0.94rem;
+    font-weight: 900;
+  }
+  .m-cta-call small,
+  .m-cta-quote small {
+    font-size: 0.72rem;
+    opacity: 0.94;
+  }
+
+  /* ------------------------------------------------------------------------
+     13. 견적·관리자 모달 모바일 바텀시트
+     ------------------------------------------------------------------------ */
+  .modal-overlay {
+    padding: 12px !important;
+    align-items: flex-end !important;
+  }
+  .modal-window,
+  .modal-window-wide {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 88vh !important;
+    border-radius: 20px 20px 12px 12px !important;
+    overflow-y: auto !important;
+  }
+  .modal-header {
+    padding: 18px 16px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .modal-header h3 {
+    font-size: 1.05rem !important;
+    line-height: 1.38 !important;
+    word-break: keep-all !important;
+  }
+  .modal-direct-tel {
+    display: none !important;
+  }
+  .modal-body {
+    padding: 18px 16px 22px !important;
+  }
+  .wide-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .wide-form-bottom-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .form-group input,
+  .form-group select {
+    height: 48px !important;
+    font-size: 16px !important;
+  }
+  .submit-btn-wide {
+    width: 100% !important;
+    min-height: 52px !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* 360px 초소형 스마트폰 미세 보정 (여전히 @media (max-width: 768px) 하위) */
+@media (max-width: 375px) {
+  .container,
+  .tgh-hero-inner {
+    padding: 0 16px !important;
+  }
+  .m-hero-title {
+    font-size: 1.72rem;
+  }
+  .m-compare thead th,
+  .m-compare tbody td {
+    font-size: 0.82rem;
+  }
+  .m-cta-call strong,
+  .m-cta-quote strong {
+    font-size: 0.88rem;
+  }
+}

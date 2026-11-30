@@ -23,8 +23,49 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css?v=webgl3">
+  <!-- 모바일 전용 반응형 레이어 (768px 이하에서만 적용, PC 화면 영향 없음) -->
+  <link rel="stylesheet" href="mobile.css?v=m1">
+  <meta name="theme-color" content="#004ea2">
 </head>
 <body>
+
+  <!-- [모바일 전용] 상단 앱바: 로고 + 전화상담 + 메뉴 -->
+  <header class="m-appbar m-only" id="mAppbar">
+    <a href="#home" class="m-appbar-logo" aria-label="[주]건양에너지 홈">
+      <img src="assets/brand_logo.svg" alt="[주]건양에너지">
+    </a>
+    <div class="m-appbar-actions">
+      <a href="tel:0647252335" class="m-appbar-call" aria-label="대표전화 (064)725-2335 전화걸기">
+        <i class="fa-solid fa-phone"></i><span>전화상담</span>
+      </a>
+      <button type="button" class="m-appbar-menu" id="mobileMenuBtn" aria-label="메뉴 열기" aria-controls="mobileDrawer">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- [모바일 전용] 슬라이드 메뉴 -->
+  <nav class="m-drawer m-only" id="mobileDrawer" aria-label="모바일 메뉴">
+    <div class="m-drawer-panel">
+      <div class="m-drawer-head">
+        <img src="assets/brand_logo.svg" alt="[주]건양에너지">
+        <button type="button" class="m-drawer-close" id="drawerCloseBtn" aria-label="메뉴 닫기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ul class="m-drawer-links">
+        <li><a href="#products" class="drawer-link"><i class="fa-solid fa-fire-burner"></i> 3대 주력 제품</a></li>
+        <li><a href="#heaterDetail" class="drawer-link"><i class="fa-solid fa-table-list"></i> 제품 사양 · 적용 작물</a></li>
+        <li><a href="#patents" class="drawer-link"><i class="fa-solid fa-award"></i> 특허 · 인증</a></li>
+        <li><a href="#subsidies" class="drawer-link"><i class="fa-solid fa-hand-holding-dollar"></i> FTA 보조사업 · 정부지원</a></li>
+        <li><a href="#network" class="drawer-link"><i class="fa-solid fa-location-dot"></i> 본사 · 제조공장</a></li>
+        <li><a href="#support" class="drawer-link"><i class="fa-solid fa-file-arrow-down"></i> 카탈로그 · 고객지원</a></li>
+      </ul>
+      <div class="m-drawer-contact">
+        <a href="tel:0647252335" class="m-drawer-tel"><i class="fa-solid fa-phone"></i> TEL (064)725-2335</a>
+        <a href="tel:01026233399" class="m-drawer-tel is-hp"><i class="fa-solid fa-mobile-screen-button"></i> H.P 010-2623-3399</a>
+        <button type="button" class="m-btn m-btn-red open-modal-btn"><i class="fa-solid fa-file-signature"></i> 온라인 견적 문의</button>
+      </div>
+    </div>
+  </nav>
 
   <main>
     <!-- 1. 3D 곡면 실린더 히어로 섹션 (흰색 바탕 + 좌측 상단 로고 20% 축소 + 견본 동일 규격 타이틀 + 9종 슬라이드) -->
@@ -52,6 +93,38 @@
         <!-- 중앙 3D 곡면 회전 슬라이드 스테이지 (메인1 ~ 메인9 순서대로 회전, 상하 잘림 및 우측 줄 오류 방지) -->
         <div class="tgh-cylinder-viewport" id="tiltedHero">
           <div class="tgh-stage" id="tghStage" aria-hidden="true"></div>
+        </div>
+
+        <!-- [모바일 전용] 히어로: HTML 타이틀 + 사진 잘림 없는 스와이프 슬라이더 + 상담 버튼 -->
+        <div class="m-hero m-only">
+          <div class="m-hero-badges">
+            <span>전기용품 안전인증 SP07001-20001</span>
+            <span>FTA 보조사업 지정 도내 생산업체</span>
+          </div>
+          <div class="m-hero-title" role="heading" aria-level="1">
+            <span class="t-red">농업용 온풍난방기</span>
+            <span class="t-blue">히트펌프 제습냉난방기</span>
+            <span class="t-blue">무인방제기</span>
+          </div>
+          <p class="m-hero-lead">1984년 국내 최초 농업용 난방기 개발.<br>제주 본사에서 직접 설계·제작·A/S 합니다.</p>
+
+          <div class="m-hero-slider" id="mHeroSlider" aria-roledescription="carousel" aria-label="제품 설치 사진">
+            <figure class="m-slide"><img src="assets/3d_hero/slide_1.jpg" alt="농업용 유류 난방기"><figcaption>농업용 유류 난방기</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_2.jpg" alt="농업용 유류 난방기 지붕 설치" loading="lazy"><figcaption>유류 난방기 지붕 설치</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_3.jpg" alt="제습 냉난방기 실내기 및 블루베리" loading="lazy"><figcaption>제습 냉난방기 실내기 · 블루베리</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_4.jpg" alt="제습 냉난방기 실외기 및 키위" loading="lazy"><figcaption>제습 냉난방기 실외기 · 키위</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_5.jpg" alt="감귤 하우스 온풍난방기" loading="lazy"><figcaption>감귤 하우스 온풍난방기</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_6.jpg" alt="5대 작물 스마트 시설원예 온실" loading="lazy"><figcaption>시설원예 온실</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_7.jpg" alt="제주 비닐하우스 단지 및 감귤" loading="lazy"><figcaption>제주 비닐하우스 단지</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_8.jpg" alt="무인방제기 상부 고정 레일 구동부" loading="lazy"><figcaption>무인방제기 레일 구동부</figcaption></figure>
+            <figure class="m-slide"><img src="assets/3d_hero/slide_9.jpg" alt="중앙고정 레일식 무인방제기 및 바나나" loading="lazy"><figcaption>중앙고정 레일식 무인방제기</figcaption></figure>
+          </div>
+          <div class="m-hero-dots" id="mHeroDots" aria-hidden="true"></div>
+
+          <div class="m-hero-cta">
+            <a href="tel:0647252335" class="m-btn m-btn-blue"><i class="fa-solid fa-phone"></i> 전화 상담</a>
+            <button type="button" class="m-btn m-btn-red open-modal-btn"><i class="fa-solid fa-file-signature"></i> 온라인 견적 문의</button>
+          </div>
         </div>
       </div>
     </section>
@@ -103,14 +176,14 @@
           <div class="products-header-banner">
             <div class="section-header text-center">
               <span class="sub-title">주력 제품 라인업</span>
-              <h2 class="section-title">[주]건양에너지 대표 제품군</h2>
-              <p class="section-desc">농업용 유류 난방기 · 제습 냉난방기(히트펌프) · 무인방제기 3대 핵심 주력 제품군입니다.</p>
+              <h2 class="section-title"><span class="pc-only">[주]건양에너지 대표 제품군</span><span class="m-only">3대 주력 제품</span></h2>
+              <p class="section-desc"><span class="pc-only">농업용 유류 난방기 · 제습 냉난방기(히트펌프) · 무인방제기 3대 핵심 주력 제품군입니다.</span><span class="m-only">난방부터 제습·방제까지, 시설하우스에 꼭 필요한 장비를 직접 만듭니다.</span></p>
             </div>
 
             <!-- Filter Tabs -->
             <div class="product-tabs" id="productTabs">
-              <button class="tab-btn active" data-filter="all">전체보기 (3대 주력 제품군)</button>
-              <button class="tab-btn" data-filter="heater">농업용 유류 난방기</button>
+              <button class="tab-btn active" data-filter="all"><span class="pc-only">전체보기 (3대 주력 제품군)</span><span class="m-only">전체</span></button>
+              <button class="tab-btn" data-filter="heater"><span class="pc-only">농업용 유류 난방기</span><span class="m-only">유류 난방기</span></button>
               <button class="tab-btn" data-filter="dehum">제습 냉난방기</button>
               <button class="tab-btn" data-filter="sprayer">무인방제기</button>
             </div>
@@ -168,7 +241,7 @@
               <h3 class="card-title">제습 냉난방기</h3>
               <p class="card-info">
                 <strong>히트 펌프를 이용한 냉난방 및 제습장치</strong><br>
-                ● 특허 제10-2528077호 &nbsp;|&nbsp; ● 냉풍제습, 온풍제습(국내 유일)
+                ● 특허 제10-2528077호<span class="pc-only"> &nbsp;|&nbsp; </span><br class="m-only">● 냉풍제습, 온풍제습(국내 유일)
               </p>
               <ul class="spec-list">
                 <li><span>냉 매</span> <strong>410a</strong></li>
@@ -291,6 +364,31 @@
                   </tbody>
                 </table>
               </div>
+
+              <!-- [모바일 전용] 모델 비교표: 항목명을 가로 한 줄로, 수치는 3개 모델 나란히 (글자 잘림 없음) -->
+              <div class="m-spec-compare m-only">
+                <table class="m-compare">
+                  <thead>
+                    <tr><th>KY-300</th><th>KY-250</th><th>KY-200</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="m-compare-label"><th colspan="3">난방능력 <small>Kcal/h</small></th></tr>
+                    <tr class="is-key"><td>300,000</td><td>250,000</td><td>200,000</td></tr>
+                    <tr class="m-compare-label"><th colspan="3">송풍기 <small>kW</small></th></tr>
+                    <tr><td>1.88×3<small>(5.64)</small></td><td>1.88×3<small>(5.64)</small></td><td>1.88×2<small>(3.76)</small></td></tr>
+                    <tr class="m-compare-label"><th colspan="3">연료소비량 <small>kg</small></th></tr>
+                    <tr><td>32</td><td>27.5</td><td>22</td></tr>
+                    <tr class="m-compare-label"><th colspan="3">송풍량 <small>㎥/min</small></th></tr>
+                    <tr><td>490</td><td>480</td><td>380</td></tr>
+                    <tr class="m-compare-label"><th colspan="3">크기 <small>mm</small></th></tr>
+                    <tr><td>2,800<br>×1,300<br>×1,750</td><td>2,700<br>×2,250<br>×1,650</td><td>2,450<br>×1,250<br>×1,650</td></tr>
+                    <tr class="m-compare-label"><th colspan="3">난방면적 · 냉해방지</th></tr>
+                    <tr class="is-key"><td>1,000평</td><td>800평</td><td>600평</td></tr>
+                    <tr class="m-compare-label"><th colspan="3">난방면적 · 가온</th></tr>
+                    <tr><td>400~600평</td><td>400~500평</td><td>300~400평</td></tr>
+                  </tbody>
+                </table>
+              </div>
               <p class="table-note">※지역, 지형, 하우스 보온 상태에 따라 난방기능 면적은 다를 수 있습니다.</p>
             </div>
 
@@ -300,7 +398,7 @@
                 <div class="spec-table-title">
                   <i class="fa-solid fa-snowflake text-primary"></i> ◈ 제습 냉난방기 제품사양
                 </div>
-                <p class="side-spec-subtitle">히트 펌프를 이용한 냉난방 및 제습장치 (특허 제10-2528077호 · 냉풍/온풍제습)</p>
+                <p class="side-spec-subtitle">히트 펌프를 이용한 냉난방 및 제습장치<span class="pc-only"> </span><br class="m-only">(특허 제10-2528077호 · 냉풍/온풍제습)</p>
                 <table class="heater-spec-table compact-spec-table">
                   <thead>
                     <tr>
@@ -331,10 +429,10 @@
                 <div class="spec-table-title">
                   <i class="fa-solid fa-spray-can-sparkles text-primary"></i> ◈ 무인방제기 핵심사양
                 </div>
-                <p class="side-spec-subtitle">하우스장대 중앙고정 레일식(특허) — 모든 농약 사람보다 더 세밀한 살포!</p>
+                <p class="side-spec-subtitle">하우스장대 중앙고정 레일식(특허)<span class="pc-only"> — </span><br class="m-only">모든 농약 사람보다 더 세밀한 살포!</p>
                 <ul class="pdf-bullet-box">
                   <li><i class="fa-solid fa-circle-check text-primary"></i> <strong>작물 하단에서 전후, 좌우 회전</strong></li>
-                  <li><i class="fa-solid fa-circle-check text-primary"></i> <strong>분당15리터 살포 &nbsp;|&nbsp; 운반기 겸용 적재 하중 120Kg</strong></li>
+                  <li><i class="fa-solid fa-circle-check text-primary"></i> <strong>분당15리터 살포<span class="pc-only"> &nbsp;|&nbsp; </span><br class="m-only">운반기 겸용 적재 하중 120Kg</strong></li>
                 </ul>
               </div>
             </div>
@@ -352,6 +450,7 @@
             <div class="pdf-crops-banner-wrap">
               <img src="assets/pdf_crops_banner.jpg" alt="하우스감귤, 블루베리, 키위, 애플망고, 바나나, 아열대과수, 시설원예 적용분야">
             </div>
+            <p class="m-swipe-hint m-only"><i class="fa-solid fa-arrows-left-right"></i> 옆으로 밀어서 전체 사진 보기</p>
 
             <div class="pdf-crops-list">
               <span class="pdf-crop-item">♣ 하우스감귤</span>
@@ -402,7 +501,7 @@
                   </li>
                   <li>
                     <span class="bullseye-icon">◉</span>
-                    <span class="kc-inline-wrap"><img src="assets/kc_mark.png" alt="KC인증마크" class="kc-mark-img"> 한국전기용품안전인증업체(SP07001-20001)</span>
+                    <span class="kc-inline-wrap"><span class="kc-top-line"><img src="assets/kc_mark.png" alt="KC인증마크" class="kc-mark-img">한국전기용품안전인증업체</span><br class="m-only">(SP07001-20001)</span>
                   </li>
                   <li>
                     <span class="bullseye-icon">◉</span>
@@ -419,7 +518,7 @@
             <!-- PDF 1면 우측 하단 핵심 인증 강조 배너 -->
             <div class="pdf-cert-highlight-banner">
               <div class="cert-highlight-lines">
-                <strong>한국전기용품안전인증업체(SP07001-20001)</strong>
+                <strong>한국전기용품안전인증업체<br class="m-only">(SP07001-20001)</strong>
                 <strong>FTA 보조사업 지정 도내 생산업체</strong>
               </div>
               <div class="cert-company-sign">
@@ -429,7 +528,7 @@
                   <p>
                     제주특별자치도 제주시 연삼로 728(화북이동)<br>
                     TEL:(064)725-2335<br>
-                    <span class="fax-hp-line">FAX:(064)725-2334 &nbsp;H.P:010-2623-3399</span>
+                    <span class="fax-hp-line">FAX:(064)725-2334<span class="pc-only"> &nbsp;</span><br class="m-only">H.P:010-2623-3399</span>
                   </p>
                 </div>
               </div>
@@ -442,6 +541,7 @@
               <span class="sub-title">특허청 공식 등록</span>
               <h3>특허증 및 실용신안등록증</h3>
               <p>[주]건양에너지의 독자적인 환풍기 고정 프레임, 비닐하우스 레일 시스템, 히트펌프 냉난방 및 제습장치 기술입니다.</p>
+              <p class="m-swipe-hint m-only"><i class="fa-solid fa-hand-pointer"></i> 옆으로 밀어보고, 누르면 크게 볼 수 있습니다</p>
             </div>
 
             <div class="patents-three-grid">
@@ -497,8 +597,8 @@
       <div class="container">
         <div class="section-header text-center">
           <span class="sub-title">FTA 보조사업 및 정부 융자 지원</span>
-          <h2 class="section-title">FTA 보조사업 지정 도내 생산업체 · 정부지원 안내</h2>
-          <p class="section-desc">[주]건양에너지는 한국전기용품안전인증업체(SP07001-20001)이자 FTA 보조사업 지정 도내 생산업체로 농가 보조금 및 정책자금 융자 신청을 완벽히 지원합니다.</p>
+          <h2 class="section-title"><span class="pc-only">FTA 보조사업 지정 도내 생산업체 · 정부지원 안내</span><span class="m-only">FTA 보조사업 · 정부지원 안내</span></h2>
+          <p class="section-desc"><span class="pc-only">[주]건양에너지는 한국전기용품안전인증업체(SP07001-20001)이자 FTA 보조사업 지정 도내 생산업체로 농가 보조금 및 정책자금 융자 신청을 완벽히 지원합니다.</span><span class="m-only">FTA 보조사업 지정 도내 생산업체로서, 보조금·융자 신청에 필요한 견적서와 서류를 모두 준비해 드립니다.</span></p>
         </div>
 
         <div class="subsidies-grid">
@@ -546,8 +646,8 @@
       <div class="container">
         <div class="section-header text-center">
           <span class="sub-title">본사 및 제조시설</span>
-          <h2 class="section-title">[주]건양에너지 본사 및 연구·제조공장</h2>
-          <p class="section-desc">제주특별자치도 제주시 연삼로 728(화북이동) 본사를 거점으로 설계·제작·시운전·사후관리까지 직영 품질 보증을 제공합니다.</p>
+          <h2 class="section-title"><span class="pc-only">[주]건양에너지 본사 및 연구·제조공장</span><span class="m-only">본사 · 제조공장 안내</span></h2>
+          <p class="section-desc"><span class="pc-only">제주특별자치도 제주시 연삼로 728(화북이동) 본사를 거점으로 설계·제작·시운전·사후관리까지 직영 품질 보증을 제공합니다.</span><span class="m-only">제주 본사에서 설계부터 제작·시운전·사후관리까지 직접 책임집니다.</span></p>
         </div>
 
         <div class="hq-showcase-container">
@@ -555,7 +655,7 @@
           <div class="hq-info-card">
             <div class="hq-card-header">
               <h3 class="hq-company-name">[주]건양에너지 <span class="hq-en">GEONYANG ENERGY CO., LTD.</span></h3>
-              <p class="hq-ceo"><i class="fa-solid fa-user-tie"></i> 대표이사 : <strong>강 원 경</strong> &nbsp;|&nbsp; 사업자등록번호 : <strong>616-81-81578</strong></p>
+              <p class="hq-ceo"><span class="hq-ceo-item"><i class="fa-solid fa-user-tie"></i> 대표이사 : <strong>강 원 경</strong></span><span class="hq-sep"> &nbsp;|&nbsp; </span><span class="hq-ceo-item">사업자등록번호 : <strong>616-81-81578</strong></span></p>
             </div>
 
             <div class="hq-card-body">
@@ -576,7 +676,7 @@
                   <div class="contact-text">
                     <span class="contact-label">대표전화 (TEL) 및 팩스 (FAX)</span>
                     <p class="contact-value">
-                      TEL : <a href="tel:0647252335" class="tel-link">(064)725-2335</a> &nbsp;|&nbsp; FAX : (064)725-2334
+                      <span class="hq-ceo-item">TEL : <a href="tel:0647252335" class="tel-link">(064)725-2335</a></span><span class="hq-sep"> &nbsp;|&nbsp; </span><span class="hq-ceo-item">FAX : (064)725-2334</span>
                     </p>
                     <span class="contact-hint">평일 08:30 ~ 18:00 (농업용 난방기·제습 냉난방기·무인방제기 기술상담)</span>
                   </div>
@@ -596,7 +696,7 @@
                   <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
                   <div class="contact-text">
                     <span class="contact-label">공식 이메일</span>
-                    <p class="contact-value email-single-line">E-mail : <a href="mailto:kwk7701@hanmail.net">kwk7701@hanmail.net</a></p>
+                    <p class="contact-value email-single-line">E-mail : <a href="mailto:kykw3399@naver.com">kykw3399@naver.com</a></p>
                   </div>
                 </div>
               </div>
@@ -678,7 +778,7 @@
         <div class="support-box">
           <div class="support-left">
             <span class="sub-title text-light">고객지원 및 자료실</span>
-            <h2>제품 카탈로그(팜플렛)와 FTA 보조사업 상담이 필요하신가요?</h2>
+            <h2><span class="pc-only">제품 카탈로그(팜플렛)와 FTA 보조사업 상담이 필요하신가요?</span><span class="m-only">카탈로그 받아보고,<br>바로 상담하세요</span></h2>
             <p>[주]건양에너지 공식 제품 팜플렛(PDF) 원본을 다운로드하시거나 직통 전화로 신속하게 상담받으실 수 있습니다.</p>
             <div class="support-links">
               <a href="assets/건양에너지_카탈로그.pdf" download="건양에너지_팜플렛.pdf" class="support-dl-btn"><i class="fa-solid fa-file-pdf"></i> [주]건양에너지 공식 제품 팜플렛 다운로드 (PDF)</a>
@@ -695,7 +795,7 @@
               </p>
               <p class="cs-time">
                 대표이사 강원경 &nbsp;|&nbsp; FAX : (064)725-2334<br>
-                <span class="email-single-line">E-mail : kwk7701@hanmail.net</span>
+                <span class="email-single-line">E-mail : kykw3399@naver.com</span>
               </p>
               <button class="btn btn-primary btn-block open-modal-btn">온라인 견적·상담 접수하기</button>
             </div>
@@ -745,7 +845,7 @@
           </p>
           <p class="f-time-txt">
             FAX : (064)725-2334<br>
-            E-mail : kwk7701@hanmail.net<br>
+            E-mail : kykw3399@naver.com<br>
             제주특별자치도 제주시 연삼로 728(화북이동)
           </p>
         </div>
@@ -755,9 +855,9 @@
       <div class="container footer-bottom-inner">
         <div class="f-legal-info">
           <p>
-            <strong>상호: 농업용기자재 전문기업 [주]건양에너지 (주식회사건양에너지)</strong> | <strong>대표이사: 강원경</strong> | <strong>사업자등록번호: 616-81-81578</strong><br>
-            주소: 제주특별자치도 제주시 연삼로 728(화북이동) | TEL:(064)725-2335 | FAX:(064)725-2334 | H.P:010-2623-3399<br>
-            E-mail: kwk7701@hanmail.net | 한국전기용품안전인증업체(SP07001-20001) | FTA 보조사업 지정 도내 생산업체
+            <strong>상호: 농업용기자재 전문기업 [주]건양에너지 (주식회사건양에너지)</strong><span class="pc-only"> | </span><br class="m-only"><strong>대표이사: 강원경</strong><span class="pc-only"> | </span><br class="m-only"><strong>사업자등록번호: 616-81-81578</strong><br>
+            주소: 제주특별자치도 제주시 연삼로 728(화북이동)<span class="pc-only"> | </span><br class="m-only">TEL:(064)725-2335 | FAX:(064)725-2334<span class="pc-only"> | </span><br class="m-only">H.P:010-2623-3399<br>
+            E-mail: kykw3399@naver.com<span class="pc-only"> | </span><br class="m-only">한국전기용품안전인증업체(SP07001-20001)<span class="pc-only"> | </span><br class="m-only">FTA 보조사업 지정 도내 생산업체
           </p>
           <p class="f-copy">
             &copy; 2026 [주]건양에너지 (GeonYang Energy.,co.ltd.) All Rights Reserved.
@@ -808,6 +908,18 @@
       </div>
     </div>
   </div>
+
+  <!-- [모바일 전용] 하단 고정 상담 바: 원터치 전화 + 견적문의 -->
+  <nav class="m-cta-bar m-only" aria-label="빠른 상담">
+    <a href="tel:0647252335" class="m-cta-call">
+      <i class="fa-solid fa-phone"></i>
+      <span><strong>전화 상담</strong><small>(064)725-2335</small></span>
+    </a>
+    <button type="button" class="m-cta-quote open-modal-btn">
+      <i class="fa-solid fa-file-signature"></i>
+      <span><strong>견적 문의</strong><small>온라인 접수</small></span>
+    </button>
+  </nav>
 
   <!-- 가로형 하단 상세 팝업 모달 (상세창 또는 상단 견적문의 클릭 시 하단부에 옆으로 길게 열리는 팝업창) -->
   <div class="modal-overlay" id="inquiryModal">
@@ -883,7 +995,7 @@
       </div>
       <div class="modal-body">
         <p class="admin-notice">
-          <i class="fa-solid fa-circle-info"></i> 고객이 상담을 접수하면 이 관리자 목록에 즉시 저장되며, 공식 이메일(<strong>kwk7701@hanmail.net</strong>)로도 자동 전송됩니다. (관리자 초기 비밀번호: <strong>2335</strong>)
+          <i class="fa-solid fa-circle-info"></i> 고객이 상담을 접수하면 이 관리자 목록에 즉시 저장되며, 공식 이메일(<strong>kykw3399@naver.com</strong>)로도 자동 전송됩니다. (관리자 초기 비밀번호: <strong>2335</strong>)
         </p>
         <div class="table-responsive admin-table-wrap">
           <table class="heater-spec-table admin-inquiry-table">
@@ -910,6 +1022,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=webgl3"></script>
+  <script src="main.js?v=m1"></script>
 </body>
 </html>
