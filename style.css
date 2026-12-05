@@ -3820,69 +3820,80 @@ body {
 }
 
 @media (max-width: 768px) {
-  /* 모바일 가로 스크롤 및 화면 잘림 원천 차단 (PC 화면에는 영향 0%) */
+  /* 모바일(360px~430px 스마트폰) 가로 스크롤 및 사진/글자 잘림 0% 완벽 방어 (PC 화면에는 영향 0%) */
   html, body {
     overflow-x: hidden !important;
     max-width: 100vw !important;
   }
 
   body {
-    padding-bottom: 66px !important;
+    padding-bottom: 64px !important;
   }
 
   .container {
-    padding: 0 14px !important;
+    padding: 0 12px !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
 
   .section-padding {
-    padding: 36px 0 !important;
+    padding: 32px 0 !important;
   }
 
-  /* 1. 모바일 상단 3D 곡면 히어로 섹션 최적화 */
+  /* 1. 모바일 상단 3D 곡면 히어로 섹션 최적화 (제목/로고/3D 슬라이드 겹침·잘림 방지) */
   .tgh-hero-section {
-    padding: 36px 0 10px !important;
+    padding: 34px 0 8px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow: hidden !important;
   }
 
   .tgh-corner-logo {
     top: 10px !important;
-    left: 14px !important;
+    left: 12px !important;
   }
 
   .tgh-corner-logo img {
-    height: 22px !important;
+    height: 21px !important;
   }
 
   .tgh-header-block {
-    padding: 14px 10px 0 !important;
-    margin-bottom: -34px !important;
+    padding: 12px 8px 0 !important;
+    margin-bottom: -18px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .tgh-title-svg {
-    width: min(93vw, 410px) !important;
+    width: min(94vw, 355px) !important;
+    max-width: 100% !important;
+    height: auto !important;
   }
 
   .tgh-cylinder-viewport {
-    height: 235px !important;
-    margin-bottom: -10px !important;
+    height: 215px !important;
+    margin-bottom: -6px !important;
+    width: 100% !important;
   }
 
   /* 2. 모바일 4칸 빠른 메뉴: 2×2 대칭 그리드 카드로 한눈에 깔끔하게 정리 */
   .quick-bar-section {
-    margin-top: -12px !important;
+    margin-top: -10px !important;
   }
 
   .quick-bar-grid {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     border-radius: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .quick-item {
-    padding: 12px 10px !important;
-    gap: 8px !important;
+    padding: 11px 8px !important;
+    gap: 7px !important;
+    min-width: 0 !important;
     border-right: 1px solid #e2e8f0 !important;
     border-bottom: 1px solid #e2e8f0 !important;
   }
@@ -3896,21 +3907,26 @@ body {
   }
 
   .quick-icon {
-    width: 34px !important;
-    height: 34px !important;
-    font-size: 0.95rem !important;
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.9rem !important;
     border-radius: 7px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .quick-text {
+    min-width: 0 !important;
   }
 
   .quick-text strong {
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
     white-space: normal !important;
     word-break: keep-all !important;
     line-height: 1.22 !important;
   }
 
   .quick-text span {
-    font-size: 0.68rem !important;
+    font-size: 0.66rem !important;
     white-space: normal !important;
     line-height: 1.2 !important;
   }
@@ -3921,56 +3937,62 @@ body {
 
   /* 3. 모바일 주력 제품 라인업 & 3대 대표 제품군 쇼케이스 박스 */
   .products-section {
-    padding-top: 28px !important;
-    padding-bottom: 34px !important;
+    padding-top: 24px !important;
+    padding-bottom: 30px !important;
   }
 
   .products-showcase-frame {
     border-radius: 16px !important;
-    margin-bottom: 20px !important;
+    margin-bottom: 18px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .products-header-banner {
-    padding: 20px 14px 16px !important;
+    padding: 18px 12px 14px !important;
   }
 
   .products-header-banner .section-header {
-    margin-bottom: 14px !important;
+    margin-bottom: 12px !important;
   }
 
   .products-header-banner .sub-title {
-    font-size: 0.96rem !important;
+    font-size: 0.94rem !important;
     margin-bottom: 2px !important;
   }
 
   .products-header-banner .section-title {
-    font-size: 1.48rem !important;
-    line-height: 1.2 !important;
+    font-size: 1.38rem !important;
+    line-height: 1.22 !important;
     margin-bottom: 6px !important;
+    word-break: keep-all !important;
   }
 
   .products-header-banner .section-desc {
-    font-size: 0.84rem !important;
+    font-size: 0.82rem !important;
     line-height: 1.38 !important;
+    word-break: keep-all !important;
   }
 
   .products-header-banner .product-tabs {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 7px !important;
+    gap: 6px !important;
+    width: 100% !important;
   }
 
   .products-header-banner .tab-btn {
-    padding: 9px 6px !important;
-    font-size: 0.78rem !important;
-    border-radius: 10px !important;
+    padding: 8px 4px !important;
+    font-size: 0.76rem !important;
+    border-radius: 9px !important;
     width: 100% !important;
     text-align: center !important;
     white-space: nowrap !important;
+    box-sizing: border-box !important;
   }
 
   .products-showcase-body {
-    padding: 14px 12px 18px !important;
+    padding: 12px 10px 16px !important;
   }
 
   .products-grid.products-grid-three {
@@ -3980,6 +4002,8 @@ body {
 
   .product-card {
     min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .card-dual-thumbs {
@@ -3989,42 +4013,49 @@ body {
 
   .dual-thumb-item {
     aspect-ratio: 4 / 4.2 !important;
+    min-width: 0 !important;
   }
 
   .thumb-caption {
-    font-size: 0.72rem !important;
-    padding: 3px 4px !important;
+    font-size: 0.7rem !important;
+    padding: 3px 3px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   .card-badge {
     top: 12px !important;
     left: 12px !important;
-    font-size: 0.7rem !important;
-    padding: 3px 8px !important;
+    font-size: 0.66rem !important;
+    padding: 3px 7px !important;
   }
 
   .card-body {
-    padding: 14px !important;
+    padding: 12px !important;
   }
 
   .card-title {
-    font-size: 1.15rem !important;
+    font-size: 1.12rem !important;
     margin-bottom: 6px !important;
+    word-break: keep-all !important;
   }
 
   .card-info {
-    font-size: 0.82rem !important;
-    margin-bottom: 12px !important;
+    font-size: 0.8rem !important;
+    margin-bottom: 10px !important;
+    line-height: 1.42 !important;
+    word-break: keep-all !important;
   }
 
   .spec-list {
     padding: 8px 10px !important;
-    margin-bottom: 14px !important;
+    margin-bottom: 12px !important;
   }
 
   .spec-list li {
-    font-size: 0.75rem !important;
-    gap: 8px !important;
+    font-size: 0.74rem !important;
+    gap: 6px !important;
     align-items: flex-start !important;
   }
 
@@ -4035,40 +4066,54 @@ body {
   .spec-list strong {
     text-align: right !important;
     word-break: keep-all !important;
+    min-width: 0 !important;
   }
 
-  /* 4. 모바일 제품사양 테이블 & 적용분야 (가로 넘침 없이 한 화면에 깔끔하게 표시) */
+  /* 4. 모바일 제품사양 테이블 & 적용분야 (360px 화면에서도 5열 표가 절대 안 잘리고 100% 들어맞도록 고정) */
   .heater-detail-box {
-    padding: 16px 12px !important;
-    border-radius: 16px !important;
+    padding: 14px 10px !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .specs-dual-grid {
     grid-template-columns: 1fr !important;
-    gap: 14px !important;
+    gap: 12px !important;
+    width: 100% !important;
   }
 
   .specs-dual-grid > * {
     min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .specs-dual-grid .heater-spec-table-wrap,
   .side-spec-card {
-    padding: 12px 10px !important;
+    padding: 10px 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .specs-dual-grid .table-responsive {
+    width: 100% !important;
+    overflow-x: hidden !important;
   }
 
   .specs-dual-grid .spec-table-title {
     display: block !important;
     white-space: normal !important;
-    font-size: 0.94rem !important;
+    font-size: 0.9rem !important;
     line-height: 1.35 !important;
+    word-break: keep-all !important;
   }
 
   .spec-title-sub {
     display: block !important;
     margin-left: 0 !important;
     margin-top: 2px !important;
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
     white-space: normal !important;
   }
 
@@ -4076,87 +4121,129 @@ body {
     white-space: normal !important;
     overflow: visible !important;
     text-overflow: clip !important;
-    font-size: 0.78rem !important;
+    font-size: 0.76rem !important;
     line-height: 1.35 !important;
   }
 
-  .specs-dual-grid .heater-spec-table th {
-    padding: 5px 3px !important;
-    font-size: 0.73rem !important;
-    letter-spacing: -0.4px !important;
+  .specs-dual-grid .heater-spec-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
   }
 
+  .specs-dual-grid .heater-spec-table th,
   .specs-dual-grid .heater-spec-table td {
-    padding: 5px 3px !important;
-    font-size: 0.71rem !important;
+    white-space: normal !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    padding: 5px 2px !important;
+    font-size: 0.67rem !important;
+    line-height: 1.22 !important;
     letter-spacing: -0.5px !important;
+  }
+
+  .specs-dual-grid .heater-spec-table th:nth-child(1),
+  .specs-dual-grid .heater-spec-table td:nth-child(1) {
+    width: 19% !important;
+    word-break: keep-all !important;
+  }
+
+  .specs-dual-grid .heater-spec-table th:nth-child(2),
+  .specs-dual-grid .heater-spec-table td:nth-child(2) {
+    width: 15% !important;
+  }
+
+  .specs-dual-grid .heater-spec-table th:nth-child(3),
+  .specs-dual-grid .heater-spec-table td:nth-child(3),
+  .specs-dual-grid .heater-spec-table th:nth-child(4),
+  .specs-dual-grid .heater-spec-table td:nth-child(4),
+  .specs-dual-grid .heater-spec-table th:nth-child(5),
+  .specs-dual-grid .heater-spec-table td:nth-child(5) {
+    width: 22% !important;
+  }
+
+  .compact-spec-table {
+    width: 100% !important;
+    table-layout: fixed !important;
   }
 
   .compact-spec-table th,
   .compact-spec-table td {
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
     padding: 5px 4px !important;
-    font-size: 0.75rem !important;
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
   }
 
   .pdf-bullet-box li {
-    font-size: 0.78rem !important;
+    font-size: 0.76rem !important;
     line-height: 1.35 !important;
+    word-break: keep-all !important;
   }
 
   .pdf-feature-section {
-    padding: 14px 12px !important;
+    padding: 12px 10px !important;
   }
 
   .pdf-feature-header h4 {
-    font-size: 1rem !important;
+    font-size: 0.96rem !important;
+    word-break: keep-all !important;
   }
 
   .pdf-feature-lead {
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
+    word-break: keep-all !important;
   }
 
   .pdf-crops-list {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6px !important;
+    gap: 5px !important;
     justify-content: center !important;
   }
 
   .pdf-crop-item {
-    font-size: 0.76rem !important;
-    padding: 4px 10px !important;
+    font-size: 0.74rem !important;
+    padding: 4px 8px !important;
   }
 
   /* 5. 모바일 8대 전문기업 인증 & 특허증 3종 섹션 */
   .credentials-top-grid {
     grid-template-columns: 1fr !important;
-    gap: 18px !important;
+    gap: 16px !important;
   }
 
   .credentials-top-grid > * {
     min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .credentials-eight-box,
   .patents-showcase-box {
-    padding: 18px 14px !important;
-    border-radius: 16px !important;
+    padding: 16px 12px !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .credentials-main-title,
   .patents-box-header h3 {
     white-space: normal !important;
-    font-size: 1.24rem !important;
+    font-size: 1.18rem !important;
     line-height: 1.28 !important;
+    word-break: keep-all !important;
   }
 
   .eight-items-container {
-    padding-left: 12px !important;
+    padding-left: 10px !important;
   }
 
   .eight-items-list li {
     white-space: normal !important;
-    font-size: 0.84rem !important;
+    font-size: 0.81rem !important;
     line-height: 1.36 !important;
     align-items: flex-start !important;
     word-break: keep-all !important;
@@ -4167,39 +4254,43 @@ body {
   }
 
   .pdf-cert-highlight-banner {
-    padding: 14px !important;
+    padding: 12px !important;
   }
 
   .cert-highlight-lines strong {
-    font-size: 0.88rem !important;
+    font-size: 0.84rem !important;
+    word-break: keep-all !important;
   }
 
   .cert-company-sign {
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 8px !important;
+    gap: 6px !important;
   }
 
   .fax-hp-line {
     white-space: normal !important;
+    word-break: keep-all !important;
   }
 
   /* 모바일에서 특허증 3종을 한눈에 볼 수 있는 좌우 가로형 카드로 깔끔하게 배치 */
   .patents-three-grid {
     grid-template-columns: 1fr !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
 
   .patent-item-card {
     flex-direction: row !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 10px !important;
     padding: 10px !important;
+    min-width: 0 !important;
   }
 
   .patent-img-frame {
-    width: 92px !important;
+    width: 86px !important;
     margin-bottom: 0 !important;
+    flex-shrink: 0 !important;
   }
 
   .patent-caption-box {
@@ -4209,63 +4300,108 @@ body {
 
   .patent-reg-no {
     text-align: left !important;
-    padding: 4px 8px !important;
-    font-size: 0.75rem !important;
+    padding: 4px 7px !important;
+    font-size: 0.73rem !important;
   }
 
   .patent-caption-text {
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
+    word-break: keep-all !important;
   }
 
-  /* 6. 모바일 정부지원·본사 안내·고객지원·푸터 정돈 */
+  /* 6. 모바일 정부지원·본사 안내·고객지원·푸터 정돈 (잘림 0%) */
   .section-title {
-    font-size: 1.45rem !important;
+    font-size: 1.36rem !important;
     line-height: 1.26 !important;
+    word-break: keep-all !important;
   }
 
   .section-desc {
-    font-size: 0.86rem !important;
+    font-size: 0.84rem !important;
+    word-break: keep-all !important;
   }
 
   .subsidies-grid {
     grid-template-columns: 1fr !important;
-    gap: 14px !important;
+    gap: 12px !important;
   }
 
   .subsidy-card {
-    padding: 18px 16px !important;
+    padding: 16px 14px !important;
+    min-width: 0 !important;
   }
 
   .subsidy-callout {
     flex-direction: column !important;
     text-align: center !important;
-    padding: 18px 16px !important;
-    gap: 14px !important;
+    padding: 16px 14px !important;
+    gap: 12px !important;
   }
 
   .hq-showcase-container {
     grid-template-columns: 1fr !important;
-    gap: 16px !important;
+    gap: 14px !important;
+    width: 100% !important;
   }
 
   .hq-showcase-container > * {
     min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .hq-info-card,
+  .hq-facility-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .hq-card-header,
   .hq-card-body,
   .facility-card-inner {
-    padding: 18px 14px !important;
+    padding: 16px 12px !important;
+    box-sizing: border-box !important;
   }
 
   .hq-company-name {
-    font-size: 1.25rem !important;
+    font-size: 1.2rem !important;
+    white-space: normal !important;
   }
 
   .hq-en {
     display: block !important;
-    font-size: 0.75rem !important;
+    font-size: 0.72rem !important;
     margin-top: 2px !important;
+    white-space: normal !important;
+  }
+
+  .hq-contact-item,
+  .contact-text,
+  .contact-value {
+    min-width: 0 !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .email-single-line {
+    white-space: normal !important;
+    word-break: break-all !important;
+    font-size: 0.78rem !important;
+  }
+
+  .facility-title-area h3 {
+    font-size: 1.15rem !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+  }
+
+  .facility-title-area p {
+    font-size: 0.8rem !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
   }
 
   .hq-map-actions {
@@ -4275,14 +4411,19 @@ body {
   }
 
   .btn-map {
-    padding: 10px 8px !important;
-    font-size: 0.8rem !important;
+    padding: 9px 6px !important;
+    font-size: 0.76rem !important;
     justify-content: center !important;
+    white-space: nowrap !important;
   }
 
   .hq-pillars-grid {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
+  }
+
+  .hq-pillar-item {
+    min-width: 0 !important;
   }
 
   .transport-access-bar {
@@ -4293,66 +4434,159 @@ body {
 
   .support-box {
     grid-template-columns: 1fr !important;
-    padding: 22px 16px !important;
-    gap: 18px !important;
+    padding: 18px 12px !important;
+    gap: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .support-box > *,
+  .support-left,
+  .support-right,
+  .support-links {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .support-left h2 {
-    font-size: 1.32rem !important;
+    font-size: 1.24rem !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+  }
+
+  .support-left p {
+    font-size: 0.82rem !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
   }
 
   .support-dl-btn {
-    font-size: 0.82rem !important;
-    padding: 11px 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    font-size: 0.78rem !important;
+    padding: 10px 10px !important;
+    line-height: 1.3 !important;
+  }
+
+  .cs-card {
+    padding: 18px 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .cs-card h3 {
+    font-size: 0.96rem !important;
+    white-space: normal !important;
+  }
+
+  .cs-num {
+    font-size: 1.42rem !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+  }
+
+  .cs-time {
+    font-size: 0.78rem !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
   }
 
   .footer-links-grid {
     grid-template-columns: 1fr !important;
-    gap: 20px !important;
+    gap: 18px !important;
   }
 
-  /* 7. 모바일 하단 고정 바: 화면을 가리지 않는 슬림형 원터치 상담 바로 변환 */
+  .footer-links-grid > *,
+  .f-col,
+  .f-brand {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .f-col ul li a,
+  .f-sub-paren,
+  .cs-tel-large,
+  .cs-hp-large {
+    white-space: normal !important;
+    word-break: keep-all !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    gap: 10px !important;
+    text-align: center !important;
+  }
+
+  /* 7. 모바일 하단 고정 바: 360px 화면 안에 100% 들어맞는 슬림형 원터치 상담 바 */
   .bottom-sticky-inquiry {
-    padding: 8px 12px !important;
+    padding: 7px 10px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
   }
 
   .bottom-inquiry-container {
     flex-wrap: nowrap !important;
-    gap: 8px !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .bottom-inquiry-form {
     display: none !important;
   }
 
+  .bottom-inquiry-title {
+    min-width: 0 !important;
+    flex: 1 !important;
+    overflow: hidden !important;
+  }
+
   .bottom-inquiry-title strong {
-    font-size: 0.88rem !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
   }
 
   .bottom-sub-tel {
-    font-size: 0.7rem !important;
+    font-size: 0.65rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
   }
 
   .bottom-inquiry-actions {
-    gap: 6px !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* 모바일 하단 고정바에서는 관리자 버튼 숨김(푸터 하단에 동일한 관리자 버튼이 존재함) */
+  #openAdminBtnBottom {
+    display: none !important;
   }
 
   .btn-bottom-detail.open-modal-btn {
     background: linear-gradient(135deg, var(--primary-color), #f95738) !important;
     border-color: transparent !important;
     font-weight: 800 !important;
-    padding: 0 12px !important;
-    height: 36px !important;
-  }
-
-  .btn-bottom-detail {
-    height: 36px !important;
-    padding: 0 9px !important;
+    padding: 0 11px !important;
+    height: 34px !important;
     font-size: 0.76rem !important;
+    white-space: nowrap !important;
   }
 
   .btn-bottom-top {
-    width: 36px !important;
-    height: 36px !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
   }
 }
